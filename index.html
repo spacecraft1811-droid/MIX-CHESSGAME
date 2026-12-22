@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#F3EEE5">
+  <title>Mix-chess — Cờ Vây, Cờ Đam &amp; Cờ Tướng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-main">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.5" />
+              <line x1="10" y1="2" x2="10" y2="26" stroke="currentColor" stroke-width="1" opacity="0.45" />
+              <line x1="18" y1="2" x2="18" y2="26" stroke="currentColor" stroke-width="1" opacity="0.45" />
+              <line x1="2" y1="10" x2="26" y2="10" stroke="currentColor" stroke-width="1" opacity="0.45" />
+              <line x1="2" y1="18" x2="26" y2="18" stroke="currentColor" stroke-width="1" opacity="0.45" />
+              <circle cx="10" cy="10" r="3.6" fill="#1D1B18" />
+              <circle cx="18" cy="18" r="3.6" fill="#FAF7F2" stroke="#1D1B18" stroke-width="1.2" />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title">Mix-chess</h1>
+            <span class="brand-meta" id="headerMeta">Cờ Vây · 19×19 · Nhật Bản · Komi 6.5</span>
+          </div>
+        </div>
+
+        <nav class="topbar-nav" aria-label="Điều hướng chính">
+          <button type="button" class="nav-link is-active" id="btnNavGo">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <circle cx="9" cy="9" r="4" fill="currentColor" />
+              <circle cx="15.5" cy="15.5" r="4" />
+            </svg>
+            <span class="nav-label-full">Cờ Vây</span>
+            <span class="nav-label-short">Vây</span>
+          </button>
+          <button type="button" class="nav-link" id="btnNavCheckers">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2.5" />
+              <rect x="3" y="3" width="9" height="9" fill="currentColor" opacity="0.22" stroke="none" />
+              <rect x="12" y="12" width="9" height="9" fill="currentColor" opacity="0.22" stroke="none" />
+              <circle cx="16.5" cy="7.5" r="2.7" fill="currentColor" />
+              <circle cx="7.5" cy="16.5" r="2.7" />
+            </svg>
+            <span class="nav-label-full">Cờ Đam</span>
+            <span class="nav-label-short">Đam</span>
+          </button>
+          <button type="button" class="nav-link" id="btnNavXiangqi">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="6.2" stroke-width="1" opacity="0.55" />
+              <line x1="9" y1="9" x2="15" y2="9" />
+              <line x1="12" y1="9" x2="12" y2="16" />
+              <line x1="9.5" y1="12.5" x2="14.5" y2="12.5" />
+            </svg>
+            <span class="nav-label-full">Cờ Tướng</span>
+            <span class="nav-label-short">Tướng</span>
+          </button>
+          <button type="button" class="nav-link" id="btnNavChess">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="2.5" x2="12" y2="6.5" />
+              <line x1="10" y1="4.5" x2="14" y2="4.5" />
+              <path d="M7 20h10M6 17h12l-1.5-7.5-4.5 2.5-4.5-2.5L6 17z" />
+            </svg>
+            <span class="nav-label-full">Cờ Vua</span>
+            <span class="nav-label-short">Vua</span>
+          </button>
+          <button type="button" class="nav-link" id="btnNavCaro">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2.5" />
+              <line x1="12" y1="3" x2="12" y2="21" opacity="0.45" />
+              <line x1="3" y1="12" x2="21" y2="12" opacity="0.45" />
+              <line x1="5.8" y1="5.8" x2="9.2" y2="9.2" />
+              <line x1="9.2" y1="5.8" x2="5.8" y2="9.2" />
+              <circle cx="16.5" cy="16.5" r="2.1" />
+            </svg>
+            <span class="nav-label-full">Cờ Caro</span>
+            <span class="nav-label-short">Caro</span>
+          </button>
+          <button type="button" class="nav-link" id="btnNavCommander">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6 12 2.5" />
+            </svg>
+            <span class="nav-label-full">Cờ Tư Lệnh</span>
+            <span class="nav-label-short">Tư Lệnh</span>
+          </button>
+          <button type="button" class="nav-link" id="btnNavOnline">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="3.6" y1="9" x2="20.4" y2="9" />
+              <line x1="3.6" y1="15" x2="20.4" y2="15" />
+              <path d="M11.5 3a17 17 0 0 0 0 18" />
+              <path d="M12.5 3a17 17 0 0 1 0 18" />
+            </svg>
+            <span class="nav-label-full">Chơi Online</span>
+            <span class="nav-label-short">Online</span>
+            <span class="nav-badge" id="navOnlineBadge" hidden>0</span>
+          </button>
+          <button type="button" class="nav-link" id="btnBotMode">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="8" width="16" height="11" rx="3" />
+              <line x1="12" y1="4" x2="12" y2="8" />
+              <circle cx="12" cy="3" r="1" />
+              <circle cx="9" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+              <circle cx="15" cy="13.5" r="1.2" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="nav-label-full">Đánh với Bot</span>
+            <span class="nav-label-short">Bot</span>
+          </button>
+          <button type="button" class="nav-link" id="btnHelp">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <line x1="8" y1="7" x2="16" y2="7" />
+              <line x1="8" y1="11" x2="14" y2="11" />
+            </svg>
+            <span class="nav-label-full">Luật chơi chi tiết</span>
+            <span class="nav-label-short">Luật</span>
+          </button>
+          <button type="button" class="nav-link nav-link--admin" id="btnNavAdmin" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6l8-3z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            <span class="nav-label-full">Quản trị</span>
+            <span class="nav-label-short">Admin</span>
+            <span class="nav-badge" id="navAdminBadge" hidden>0</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <div class="lang-dropdown" id="langDropdown" data-no-i18n>
+            <button type="button" class="lang-btn" id="btnLangToggle" aria-haspopup="listbox" aria-expanded="false"
+              title="Language / Ngôn ngữ">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <path d="M12 3a14 14 0 0 1 0 18" />
+                <path d="M12 3a14 14 0 0 0 0 18" />
+              </svg>
+              <span class="lang-btn-code" id="langBtnCode">VI</span>
+            </button>
+            <div class="lang-menu" id="langMenu" role="listbox" hidden>
+              <button type="button" class="lang-item is-active" role="option" data-lang="vi" aria-selected="true">
+                <span class="lang-item-code">VI</span>
+                <span class="lang-item-name">Tiếng Việt</span>
+              </button>
+              <button type="button" class="lang-item" role="option" data-lang="en" aria-selected="false">
+                <span class="lang-item-code">EN</span>
+                <span class="lang-item-name">English</span>
+              </button>
+              <button type="button" class="lang-item" role="option" data-lang="zh" aria-selected="false">
+                <span class="lang-item-code">中文</span>
+                <span class="lang-item-name">简体中文</span>
+              </button>
+              <button type="button" class="lang-item" role="option" data-lang="ko" aria-selected="false">
+                <span class="lang-item-code">한국</span>
+                <span class="lang-item-name">한국어</span>
+              </button>
+              <button type="button" class="lang-item" role="option" data-lang="ja" aria-selected="false">
+                <span class="lang-item-code">日本</span>
+                <span class="lang-item-name">日本語</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="btn-auth" id="btnAuth" aria-label="Đăng nhập hoặc đăng ký tài khoản">
+            <span class="auth-avatar" id="navAuthAvatar" hidden>K</span>
+            <svg class="icon-auth-user" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span class="btn-auth-label" id="navAuthLabel">Đăng nhập</span>
+          </button>
+          <button type="button" class="icon-btn" id="btnSound" title="Âm thanh đặt quân"
+            aria-label="Bật hoặc tắt âm thanh" aria-pressed="true">
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+          <button type="button" class="btn-header-primary" id="btnNewGameTop">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            <span>Ván mới</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- Compact Mobile Player Bar (visible on mobile/tablet portrait) -->
+      <section class="mobile-players" aria-label="Thông tin hai người chơi">
+        <div class="player-pill player-pill--black" id="mobileCardBlack">
+          <span class="stone-badge stone-badge--black" id="mobileBadgeBlack" aria-hidden="true"></span>
+          <div class="player-pill-info">
+            <div class="player-pill-top">
+              <span class="player-pill-name" id="mobileNameBlack">Đen</span>
+              <span class="turn-dot" aria-hidden="true"></span>
+              <span class="player-pill-clock" id="mobileClockBlack" hidden>1:00:00</span>
+            </div>
+            <div class="player-pill-bottom">
+              <span class="player-pill-sub"><span id="mobileCapBlack">0</span> <span id="mobileCapBlackUnit">tù
+                  binh</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mobile-move-badge" id="mobileMoveCount" title="Số nước đã đi">
+          <span class="move-badge-label">Nước</span>
+          <strong id="mobileMoveNum">0</strong>
+        </div>
+
+        <div class="player-pill player-pill--white" id="mobileCardWhite">
+          <div class="player-pill-info player-pill-info--right">
+            <div class="player-pill-top player-pill-top--right">
+              <span class="player-pill-clock" id="mobileClockWhite" hidden>1:00:00</span>
+              <span class="turn-dot" aria-hidden="true"></span>
+              <span class="player-pill-name" id="mobileNameWhite">Trắng</span>
+            </div>
+            <div class="player-pill-bottom player-pill-bottom--right">
+              <span class="player-pill-sub"><span id="mobileCapWhite">0</span> <span id="mobileCapWhiteUnit">tù
+                  binh</span></span>
+            </div>
+          </div>
+          <span class="stone-badge stone-badge--white" id="mobileBadgeWhite" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- Board Stage -->
+      <section class="board-stage" aria-label="Bàn cờ vây">
+        <!-- Online Room Status Bar (shown only during Online matches) -->
+        <div class="online-bar" id="onlineBar" hidden>
+          <div class="online-bar-info">
+            <span class="online-dot" id="onlineDot" aria-hidden="true"></span>
+            <span class="online-status-text" id="onlineStatusText">Đấu Online với bạn bè</span>
+          </div>
+          <div class="online-bar-actions">
+            <button type="button" class="online-mini-btn" id="btnCopyRoomCode" hidden>Sao chép mã</button>
+            <button type="button" class="online-mini-btn online-mini-btn--danger" id="btnKickGuest" hidden>Kích</button>
+            <button type="button" class="online-mini-btn online-mini-btn--danger" id="btnBlockGuest" hidden>Chặn</button>
+            <button type="button" class="online-mini-btn online-mini-btn--confirm" id="btnConfirmMatch" hidden>Xác nhận đấu</button>
+            <button type="button" class="online-mini-btn online-mini-btn--danger" id="btnLeaveOnline">Rời phòng</button>
+          </div>
+        </div>
+
+        <!-- Clock Pause Bar (shown only when a timed game is playing) -->
+        <div class="clock-pause-bar" id="clockPauseBar" hidden>
+          <div class="clock-pause-status">
+            <span class="clock-dot" aria-hidden="true"></span>
+            <span id="clockPauseText">Đang tính giờ</span>
+          </div>
+          <button type="button" class="clock-pause-btn" id="btnToggleClockPause">
+            <svg class="icon-pause" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round">
+              <line x1="8" y1="5" x2="8" y2="19" />
+              <line x1="16" y1="5" x2="16" y2="19" />
+            </svg>
+            <svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" hidden>
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span id="clockPauseBtnLabel">Tạm dừng</span>
+          </button>
+        </div>
+
+        <!-- Scoring Banner (shown only during scoring phase) -->
+        <div class="scoring-banner" id="scoringBanner" hidden>
+          <div class="scoring-banner-text">
+            <strong>Chế độ tính điểm</strong>
+            <span>Chạm vào nhóm quân chết để đánh dấu, sau đó xác nhận kết quả.</span>
+          </div>
+          <div class="scoring-banner-live" id="scoringLiveSummary">
+            Đen <strong id="liveScoreBlack">0</strong> — Trắng <strong id="liveScoreWhite">6.5</strong>
+          </div>
+        </div>
+
+        <div class="goban-frame" id="gobanFrame">
+          <canvas id="gobanCanvas" aria-label="Bàn cờ vây tương tác" role="application"></canvas>
+          <canvas id="checkersCanvas" aria-label="Bàn cờ đam tương tác" role="application" hidden></canvas>
+          <canvas id="xiangqiCanvas" aria-label="Bàn cờ tướng tương tác" role="application" hidden></canvas>
+          <canvas id="caroCanvas" aria-label="Bàn cờ caro tương tác" role="application" hidden></canvas>
+          <canvas id="commanderCanvas" aria-label="Bàn cờ tư lệnh tương tác" role="application" hidden></canvas>
+          <canvas id="chessCanvas" aria-label="Bàn cờ vua tương tác" role="application" hidden></canvas>
+          <!-- Subtle Toast Overlay inside board area -->
+          <div class="board-toast" id="boardToast" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <!-- Board Zoom & Pan Bar -->
+        <div class="zoom-bar" id="zoomBar" aria-label="Phóng to thu nhỏ bàn cờ">
+          <div class="zoom-controls">
+            <button type="button" class="zoom-btn" id="btnZoomOut" title="Thu nhỏ bàn cờ (-)"
+              aria-label="Thu nhỏ bàn cờ" disabled>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+            <button type="button" class="zoom-level" id="btnZoomReset" title="Đặt lại tỉ lệ 100% (Phím 0)"
+              aria-label="Đặt lại tỉ lệ 100%">100%</button>
+            <button type="button" class="zoom-btn" id="btnZoomIn" title="Phóng to bàn cờ (+)"
+              aria-label="Phóng to bàn cờ">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="11" y1="8" x2="11" y2="14" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg>
+            </button>
+          </div>
+          <span class="zoom-hint" id="zoomHint">Phóng to để đặt quân chuẩn xác</span>
+          <button type="button" class="zoom-reset-chip" id="btnZoomResetChip" hidden>Về 100%</button>
+        </div>
+
+        <!-- Touch Confirm Floating Bar (shown when a move is staged in confirm mode) -->
+        <div class="confirm-bar" id="confirmBar" hidden>
+          <span class="confirm-coord" id="confirmCoord">K10</span>
+          <div class="confirm-actions">
+            <button type="button" class="btn-confirm-cancel" id="btnCancelMove">Hủy</button>
+            <button type="button" class="btn-confirm-ok" id="btnConfirmMove">Đặt quân</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Control Panel (Desktop) / Bottom Dock (Mobile) -->
+      <aside class="control-rail" aria-label="Bảng điều khiển ván cờ">
+        <!-- Desktop Match Status & Players -->
+        <div class="rail-section rail-players">
+          <div class="turn-banner" id="turnBanner">
+            <span class="turn-stone-indicator" id="turnStoneIndicator"></span>
+            <div class="turn-banner-text">
+              <span class="turn-label" id="turnLabel">Lượt quân Đen</span>
+              <span class="turn-sub" id="turnSub">Nước thứ 1 · Chưa có nước đi</span>
+            </div>
+          </div>
+
+          <div class="player-cards">
+            <div class="player-card is-active" id="cardBlack">
+              <div class="player-card-head">
+                <div class="player-identity">
+                  <span class="stone-badge stone-badge--black" id="deskBadgeBlack"></span>
+                  <div>
+                    <div class="player-name" id="nameBlack">Quân Đen</div>
+                    <div class="player-role" id="roleBlack">Đi trước</div>
+                  </div>
+                </div>
+                <div class="player-clock" id="clockBlack" hidden>15:00</div>
+              </div>
+              <div class="player-metrics">
+                <div class="metric">
+                  <span class="metric-label" id="metricLabelBlack">Tù binh bắt được</span>
+                  <strong class="metric-value" id="capBlack">0</strong>
+                </div>
+                <div class="metric" id="komiMetricBlack" hidden>
+                  <span class="metric-label" id="metricExtraLabelBlack">Chấp quân</span>
+                  <strong class="metric-value" id="handicapValue">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="player-card" id="cardWhite">
+              <div class="player-card-head">
+                <div class="player-identity">
+                  <span class="stone-badge stone-badge--white" id="deskBadgeWhite"></span>
+                  <div>
+                    <div class="player-name" id="nameWhite">Quân Trắng</div>
+                    <div class="player-role" id="roleWhite">Komi +6.5</div>
+                  </div>
+                </div>
+                <div class="player-clock" id="clockWhite" hidden>15:00</div>
+              </div>
+              <div class="player-metrics">
+                <div class="metric">
+                  <span class="metric-label" id="metricLabelWhite">Tù binh bắt được</span>
+                  <strong class="metric-value" id="capWhite">0</strong>
+                </div>
+                <div class="metric" id="komiMetricWhite">
+                  <span class="metric-label" id="metricExtraLabelWhite">Komi</span>
+                  <strong class="metric-value" id="komiValue">6.5</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scoring Breakdown Panel (only visible during scoring or finished) -->
+        <div class="rail-section scoring-panel" id="scoringPanel" hidden>
+          <div class="panel-heading">
+            <h2 id="scoringPanelTitle">Kiểm đếm kết quả</h2>
+            <span class="ruleset-chip" id="scoringRulesetChip">Luật Nhật Bản</span>
+          </div>
+          <p class="scoring-hint" id="scoringHint">
+            Nhấn vào bất kỳ quân nào trên bàn cờ để đánh dấu cả nhóm là <strong>quân chết</strong> hoặc khôi phục lại.
+          </p>
+          <div class="score-table">
+            <div class="score-col">
+              <div class="score-col-head">
+                <span class="stone-badge stone-badge--black stone-badge--sm"></span>
+                <span>Đen</span>
+              </div>
+              <dl class="score-lines" id="scoreLinesBlack"></dl>
+              <div class="score-total">
+                <span>Tổng</span>
+                <strong id="scoreTotalBlack">0</strong>
+              </div>
+            </div>
+            <div class="score-col">
+              <div class="score-col-head">
+                <span class="stone-badge stone-badge--white stone-badge--sm"></span>
+                <span>Trắng</span>
+              </div>
+              <dl class="score-lines" id="scoreLinesWhite"></dl>
+              <div class="score-total">
+                <span>Tổng</span>
+                <strong id="scoreTotalWhite">6.5</strong>
+              </div>
+            </div>
+          </div>
+          <div class="scoring-verdict" id="scoringVerdict">Trắng tạm dẫn 6.5 điểm</div>
+          <div class="scoring-actions" id="scoringActions">
+            <button type="button" class="btn-secondary" id="btnResumeGame">Chơi tiếp</button>
+            <button type="button" class="btn-primary" id="btnFinalizeScore">Xác nhận kết quả</button>
+          </div>
+        </div>
+
+        <!-- Match Replay Panel (shown when match is finished) -->
+        <div class="rail-section replay-panel" id="replayPanel" hidden>
+          <div class="panel-heading">
+            <h2>Xem lại trận đấu</h2>
+            <span class="replay-counter" id="replayCounter">0 / 0</span>
+          </div>
+          <div class="replay-move-desc" id="replayMoveDesc">Thế cờ ban đầu</div>
+
+          <input type="range" class="replay-slider" id="replaySlider" min="0" max="0" value="0"
+            aria-label="Tiến độ nước đi">
+
+          <div class="replay-transport">
+            <button type="button" class="replay-btn" id="btnReplayFirst" title="Về đầu trận (Home)"
+              aria-label="Về đầu trận">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="5" x2="6" y2="19" />
+                <polyline points="18 19 9 12 18 5" />
+              </svg>
+            </button>
+            <button type="button" class="replay-btn" id="btnReplayPrev" title="Tua lại 1 bước (←)"
+              aria-label="Tua lại bước trước">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+            <button type="button" class="replay-btn replay-btn--play" id="btnReplayPlayPause"
+              title="Phát / Tạm dừng (Space)" aria-label="Phát hoặc tạm dừng xem lại">
+              <svg class="icon-replay-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                <polygon points="7 4 20 12 7 20 7 4" />
+              </svg>
+              <svg class="icon-replay-pause" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" hidden>
+                <line x1="8" y1="5" x2="8" y2="19" />
+                <line x1="16" y1="5" x2="16" y2="19" />
+              </svg>
+              <span id="replayPlayLabel">Phát</span>
+            </button>
+            <button type="button" class="replay-btn" id="btnReplayNext" title="Tiếp theo 1 bước (→)"
+              aria-label="Bước tiếp theo">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </button>
+            <button type="button" class="replay-btn" id="btnReplayLast" title="Tới cuối trận (End)"
+              aria-label="Tới cuối trận">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 19 15 12 6 5" />
+                <line x1="18" y1="5" x2="18" y2="19" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="replay-speed-row">
+            <span class="replay-speed-label">Tốc độ xem:</span>
+            <div class="replay-speed-group" role="group" aria-label="Tốc độ phát tự động">
+              <button type="button" class="speed-pill is-active" data-replay-speed="1000">1 giây</button>
+              <button type="button" class="speed-pill" data-replay-speed="3000">3 giây</button>
+              <button type="button" class="speed-pill" data-replay-speed="5000">5 giây</button>
+            </div>
+          </div>
+
+          <div class="replay-footer-actions">
+            <button type="button" class="btn-secondary" id="btnShowResultAgain">Bảng kết quả</button>
+            <button type="button" class="btn-primary" id="btnReplayNewGame">Ván mới</button>
+          </div>
+        </div>
+
+        <!-- Match Actions (Play Phase) -->
+        <div class="rail-section action-dock" id="playActionDock">
+          <div class="action-grid" id="actionGrid">
+            <button type="button" class="action-btn" id="btnUndo" disabled>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 14L4 9l5-5" />
+                <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+              </svg>
+              <span>Đi lại</span>
+            </button>
+            <button type="button" class="action-btn" id="btnRedo" disabled>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 14l5-5-5-5" />
+                <path d="M4 20v-7a4 4 0 0 1 4-4h12" />
+              </svg>
+              <span>Tiến tới</span>
+            </button>
+            <button type="button" class="action-btn action-btn--pass" id="btnPass">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6" />
+                <line x1="18" y1="6" x2="18" y2="18" />
+              </svg>
+              <span>Bỏ lượt</span>
+            </button>
+            <button type="button" class="action-btn action-btn--pass" id="btnDraw" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="9" x2="19" y2="9" />
+                <line x1="5" y1="15" x2="19" y2="15" />
+              </svg>
+              <span>Hòa cờ</span>
+            </button>
+            <button type="button" class="action-btn action-btn--danger" id="btnResign">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 22V4" />
+                <path d="M4 4h11l-1.5 4.5L15 13H4" />
+              </svg>
+              <span>Đầu hàng</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Scoring Action Bar (shown on mobile in scoring mode) -->
+        <div class="rail-section mobile-scoring-dock" id="mobileScoringDock" hidden>
+          <button type="button" class="btn-secondary" id="btnMobileResume">Chơi tiếp</button>
+          <button type="button" class="btn-secondary" id="btnMobileDetails">Chi tiết</button>
+          <button type="button" class="btn-primary" id="btnMobileFinalize">Xác nhận</button>
+        </div>
+
+        <!-- Display & Board Preferences -->
+        <div class="rail-section prefs-section">
+          <div class="prefs-row">
+            <label class="toggle-item" for="toggleCoords">
+              <span>Tọa độ bàn cờ</span>
+              <input type="checkbox" id="toggleCoords" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-item" for="toggleMoveNumbers" id="prefMoveNumbersRow">
+              <span>Số thứ tự nước đi</span>
+              <input type="checkbox" id="toggleMoveNumbers">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-item" for="toggleConfirmMove" id="prefConfirmMoveRow">
+              <span>Xác nhận trước khi đặt</span>
+              <input type="checkbox" id="toggleConfirmMove">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Desktop Footer Ruleset Summary -->
+        <div class="rail-footer">
+          <div class="match-meta-grid">
+            <div>
+              <span class="meta-k">Kích thước</span>
+              <strong class="meta-v" id="metaSize">19×19</strong>
+            </div>
+            <div>
+              <span class="meta-k">Luật chơi</span>
+              <strong class="meta-v" id="metaRuleset">Nhật Bản</strong>
+            </div>
+            <div>
+              <span class="meta-k">Đi lại</span>
+              <strong class="meta-v" id="metaUndo">Cho phép</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal: New Game Setup -->
+  <div class="modal-backdrop" id="modalNewGame" role="dialog" aria-modal="true" aria-labelledby="newGameTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="newGameTitle">Thiết lập ván mới</h2>
+          <p class="modal-subtitle" id="newGameSubtitle">Chơi 2 người cùng màn hình hoặc đấu với Bot</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalNewGame" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="newGameForm" class="modal-form">
+        <div class="modal-body">
+          <!-- Game Type (Cờ Vây, Cờ Đam, Cờ Tướng, Cờ Vua, Cờ Caro, Cờ Tư Lệnh) -->
+          <div class="form-group">
+            <label class="form-label">Bộ môn cờ</label>
+            <div class="segmented-grid segmented-grid--6" role="radiogroup" aria-label="Chọn bộ môn cờ">
+              <label class="seg-option">
+                <input type="radio" name="gameType" value="go" checked>
+                <span class="seg-box">
+                  <strong>Cờ Vây</strong>
+                  <small>19·13·9</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="gameType" value="checkers">
+                <span class="seg-box">
+                  <strong>Cờ Đam</strong>
+                  <small>10·8</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="gameType" value="xiangqi">
+                <span class="seg-box">
+                  <strong>Cờ Tướng</strong>
+                  <small>9×10</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="gameType" value="chess">
+                <span class="seg-box">
+                  <strong>Cờ Vua</strong>
+                  <small>Chuẩn 8×8</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="gameType" value="caro">
+                <span class="seg-box">
+                  <strong>Cờ Caro</strong>
+                  <small>9·13·19·21</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="gameType" value="commander">
+                <span class="seg-box">
+                  <strong>Tư Lệnh</strong>
+                  <small>11×12</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Game Mode -->
+          <div class="form-group">
+            <label class="form-label">Chế độ chơi</label>
+            <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Chế độ chơi">
+              <label class="seg-option">
+                <input type="radio" name="gameMode" value="pvp" checked>
+                <span class="seg-box seg-box--left">
+                  <strong>2 Người chơi</strong>
+                  <small>Luân phiên trên cùng màn hình</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="gameMode" value="bot">
+                <span class="seg-box seg-box--left">
+                  <strong>Đánh với Bot</strong>
+                  <small>Chọn trình độ 1★ – 3★</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Bot Difficulty & Color (only when gameMode === 'bot') -->
+          <div class="bot-settings-box" id="botSettingsBox" hidden>
+            <div class="form-group">
+              <label class="form-label">Trình độ Bot (sao càng cao đánh càng mạnh)</label>
+              <div class="segmented-grid segmented-grid--3" role="radiogroup" aria-label="Trình độ Bot">
+                <label class="seg-option">
+                  <input type="radio" name="botStars" value="1">
+                  <span class="seg-box seg-box--star">
+                    <span class="star-row" aria-hidden="true">★☆☆</span>
+                    <strong>1 sao</strong>
+                    <small>Cơ bản</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="botStars" value="2" checked>
+                  <span class="seg-box seg-box--star">
+                    <span class="star-row" aria-hidden="true">★★☆</span>
+                    <strong>2 sao</strong>
+                    <small>Khá</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="botStars" value="3">
+                  <span class="seg-box seg-box--star">
+                    <span class="star-row" aria-hidden="true">★★★</span>
+                    <strong>3 sao</strong>
+                    <small>Trung cấp</small>
+                  </span>
+                </label>
+              </div>
+              <span class="form-hint" id="botLevelHint">Bot 2 sao: Biết ăn quân, cứu Atari, cắt nối và đánh định thức cơ
+                bản.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Bạn cầm quân</label>
+              <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Chọn màu quân của bạn">
+                <label class="seg-option">
+                  <input type="radio" name="humanColor" value="1" checked>
+                  <span class="seg-box seg-box--inline">
+                    <span class="stone-badge stone-badge--black stone-badge--sm" id="modalColorBadge1"></span>
+                    <strong id="modalColorLabel1">Quân Đen</strong>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="humanColor" value="2">
+                  <span class="seg-box seg-box--inline">
+                    <span class="stone-badge stone-badge--white stone-badge--sm" id="modalColorBadge2"></span>
+                    <strong id="modalColorLabel2">Quân Trắng</strong>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Go-only Settings -->
+          <div class="game-type-group" id="goOptionsGroup">
+            <!-- Board Size -->
+            <div class="form-group">
+              <label class="form-label">Kích thước bàn cờ</label>
+              <div class="segmented-grid segmented-grid--3" role="radiogroup" aria-label="Kích thước bàn cờ">
+                <label class="seg-option">
+                  <input type="radio" name="boardSize" value="19" checked>
+                  <span class="seg-box">
+                    <strong>19×19</strong>
+                    <small>Tiêu chuẩn</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="boardSize" value="13">
+                  <span class="seg-box">
+                    <strong>13×13</strong>
+                    <small>Trung bình</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="boardSize" value="9">
+                  <span class="seg-box">
+                    <strong>9×9</strong>
+                    <small>Chơi nhanh</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Ruleset -->
+            <div class="form-group">
+              <label class="form-label">Luật tính điểm</label>
+              <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Luật chơi">
+                <label class="seg-option">
+                  <input type="radio" name="ruleset" value="japanese" checked>
+                  <span class="seg-box seg-box--left">
+                    <strong>Luật Nhật Bản</strong>
+                    <small>Tính đất + tù binh · Komi 6.5</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="ruleset" value="chinese">
+                  <span class="seg-box seg-box--left">
+                    <strong>Luật Trung Quốc</strong>
+                    <small>Tính đất + quân sống · Komi 7.5</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Komi & Handicap -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="inputKomi">Komi (Bù điểm Trắng)</label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="btnKomiMinus" aria-label="Giảm Komi">−</button>
+                  <input type="number" id="inputKomi" name="komi" step="0.5" min="0" max="15.5" value="6.5">
+                  <button type="button" class="stepper-btn" id="btnKomiPlus" aria-label="Tăng Komi">+</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="selectHandicap">Chấp quân (Handicap)</label>
+                <select id="selectHandicap" name="handicap" class="form-select">
+                  <option value="0" selected>Không chấp (Đen đi trước)</option>
+                  <option value="2">Chấp 2 quân</option>
+                  <option value="3">Chấp 3 quân</option>
+                  <option value="4">Chấp 4 quân</option>
+                  <option value="5">Chấp 5 quân</option>
+                  <option value="6">Chấp 6 quân</option>
+                  <option value="7">Chấp 7 quân</option>
+                  <option value="8">Chấp 8 quân</option>
+                  <option value="9">Chấp 9 quân</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkers-only Settings -->
+          <div class="game-type-group" id="checkersOptionsGroup" hidden>
+            <div class="form-group">
+              <label class="form-label">Luật &amp; Bàn Cờ Đam chuẩn</label>
+              <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Biến thể Cờ Đam">
+                <label class="seg-option">
+                  <input type="radio" name="checkersVariant" value="international" checked>
+                  <span class="seg-box seg-box--left">
+                    <strong>Quốc tế 10×10 (FMJD)</strong>
+                    <small>Trắng đi trước · Vua bay · Ăn nhiều nhất</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="checkersVariant" value="english">
+                  <span class="seg-box seg-box--left">
+                    <strong>Chuẩn 8×8 (Anh/Mỹ)</strong>
+                    <small>Đen đi trước · Vua đi 1 ô · Bắt buộc ăn</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chế độ ăn quân</label>
+              <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Chế độ ăn quân Cờ Đam">
+                <label class="seg-option">
+                  <input type="radio" name="checkersMandatory" value="true" checked>
+                  <span class="seg-box seg-box--left">
+                    <strong>Bắt buộc ăn (Luật chuẩn)</strong>
+                    <small>Có đường ăn bắt buộc phải ăn</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="checkersMandatory" value="false">
+                  <span class="seg-box seg-box--left">
+                    <strong>Chế độ tự do</strong>
+                    <small>Không bắt buộc ăn quân đối phương</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caro-only Settings -->
+          <div class="game-type-group" id="caroOptionsGroup" hidden>
+            <div class="form-group">
+              <label class="form-label">Kích thước bàn Cờ Caro</label>
+              <div class="segmented-grid segmented-grid--4" role="radiogroup" aria-label="Kích thước bàn Cờ Caro">
+                <label class="seg-option">
+                  <input type="radio" name="caroSize" value="9">
+                  <span class="seg-box">
+                    <strong>9×9</strong>
+                    <small>Chơi nhanh</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="caroSize" value="13">
+                  <span class="seg-box">
+                    <strong>13×13</strong>
+                    <small>Trung bình</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="caroSize" value="19" checked>
+                  <span class="seg-box">
+                    <strong>19×19</strong>
+                    <small>Tiêu chuẩn</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="caroSize" value="21">
+                  <span class="seg-box">
+                    <strong>21×21</strong>
+                    <small>Bàn lớn</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Luật Cờ Caro</label>
+              <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Luật Cờ Caro">
+                <label class="seg-option">
+                  <input type="radio" name="caroVariant" value="vietnamese" checked>
+                  <span class="seg-box seg-box--left">
+                    <strong>Caro Việt Nam</strong>
+                    <small>5 quân không bị chặn 2 đầu</small>
+                  </span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="caroVariant" value="gomoku">
+                  <span class="seg-box seg-box--left">
+                    <strong>Gomoku Quốc tế</strong>
+                    <small>Đủ 5 quân liên tiếp là thắng</small>
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Clock -->
+          <div class="form-group">
+            <label class="form-label" for="selectTimer">Giới hạn thời gian (mỗi bên)</label>
+            <select id="selectTimer" name="timerMinutes" class="form-select">
+              <option value="0" selected>Không giới hạn</option>
+              <option value="20" id="optTimer20">20 phút</option>
+              <option value="60">1 tiếng</option>
+              <option value="120">2 tiếng</option>
+              <option value="180">3 tiếng</option>
+              <option value="240">4 tiếng</option>
+            </select>
+            <span class="form-hint" id="timerHint">Mốc 20 phút chỉ áp dụng cho bàn 9×9 và 13×13.</span>
+          </div>
+
+          <!-- Undo Policy -->
+          <div class="form-group">
+            <label class="form-label">Cơ chế đi lại</label>
+            <div class="segmented-grid segmented-grid--2" role="radiogroup" aria-label="Cơ chế đi lại">
+              <label class="seg-option">
+                <input type="radio" name="allowUndo" value="true" checked>
+                <span class="seg-box seg-box--left">
+                  <strong>Cho phép đi lại</strong>
+                  <small>Có thể hoàn tác nước đi</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="allowUndo" value="false">
+                <span class="seg-box seg-box--left">
+                  <strong>Không cho đi lại</strong>
+                  <small>Thi đấu nghiêm túc, khóa hoàn tác</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modalNewGame">Hủy</button>
+          <button type="submit" class="btn-primary">Bắt đầu ván cờ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Detailed Rules & Help -->
+  <div class="modal-backdrop" id="modalHelp" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="helpTitle">Luật Chơi Chi Tiết — Mix-chess</h2>
+          <p class="modal-subtitle">Luật chuẩn Cờ Vây, Cờ Đam và Cờ Tướng</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalHelp" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="rules-tabs" role="tablist" aria-label="Danh mục luật chơi">
+        <button type="button" class="rules-tab is-active" role="tab" aria-selected="true" data-rules-tab="japanese">Cờ
+          Vây · Nhật</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="chinese">Cờ Vây ·
+          Trung</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="basics">Cờ Vây · Cơ
+          bản</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="checkers">Cờ Đam
+          chuẩn</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="xiangqi">Cờ Tướng
+          chuẩn</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="chess">Cờ Vua</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="caro">Cờ Caro</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-rules-tab="commander">Cờ Tư Lệnh</button>
+      </div>
+
+      <div class="modal-body help-content">
+        <!-- Tab 1: Japanese Rules -->
+        <div class="rules-pane" data-rules-pane="japanese">
+          <div class="rule-callout">
+            <strong>Bản chất Luật Nhật Bản (Territory Scoring — Tính Đất):</strong>
+            Thắng thua dựa trên tổng <em>số giao điểm trống bao vây được (Đất)</em> cộng với <em>số tù binh bắt
+              được</em>. Trắng đi sau được cộng thêm <strong>Komi 6.5 điểm</strong>.
+          </div>
+
+          <div class="help-block">
+            <h3>1. Công thức tính điểm</h3>
+            <ul>
+              <li><strong>Điểm Đen</strong> = Số giao điểm đất Đen bao vây + Số tù binh Trắng bắt trong trận + Số quân
+                Trắng chết cuối ván.</li>
+              <li><strong>Điểm Trắng</strong> = Số giao điểm đất Trắng bao vây + Số tù binh Đen bắt trong trận + Số quân
+                Đen chết cuối ván + <strong>Komi (6.5)</strong>.</li>
+              <li><em>Lưu ý:</em> Số quân sống của chính mình đang đứng trên bàn <strong>không</strong> cộng điểm; nhưng
+                đặt thừa quân vào đất mình sẽ làm giảm 1 giao điểm đất (lỗ 1 điểm).</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Quân chết cuối ván &amp; Tù binh</h3>
+            <p>Khi cả hai bên liên tiếp <strong>Bỏ lượt</strong>, trận đấu bước vào giai đoạn kiểm đếm. Quân đối phương
+              nằm trong lãnh thổ của bạn mà không còn khả năng sống (không tạo được 2 mắt) được đánh dấu là <strong>quân
+                chết</strong>.</p>
+            <p>Mỗi quân đối phương bị đánh dấu chết đem lại lợi thế <strong>2 điểm</strong> cho bên bao vây: <strong>+1
+                điểm</strong> vì được tính là tù binh, và <strong>+1 điểm</strong> vì giao điểm đó trở thành đất trống.
+            </p>
+          </div>
+
+          <div class="help-block">
+            <h3>3. Luật Cướp (Ko) &amp; Sống chung (Seki)</h3>
+            <ul>
+              <li><strong>Luật Cướp (Simple Ko):</strong> Cấm ăn lại ngay lập tức một quân vừa tạo hình thế lặp lại nước
+                trước đó. Bạn phải đi ít nhất 1 nước ở nơi khác (dọa Cướp) trước khi ăn lại.</li>
+              <li><strong>Thế sống chung (Seki):</strong> Khi hai nhóm quân sống chung mà bên nào đi vào trước sẽ chết,
+                cả hai nhóm đều sống. Theo luật Nhật, các giao điểm trống nằm bên trong thế Seki <strong>không</strong>
+                được tính là đất cho bất kỳ bên nào.</li>
+              <li><strong>Điểm trung lập (Dame):</strong> Giao điểm trống tiếp giáp cả quân Đen sống và quân Trắng sống
+                không mang lại điểm cho bên nào.</li>
+            </ul>
+          </div>
+
+          <div class="help-example">
+            <strong>Ví dụ minh họa (Luật Nhật Bản):</strong> Đen vây được <code>25</code> ô đất, bắt <code>1</code> tù
+            binh trong trận và có <code>1</code> quân Trắng chết trong đất Đen → Tổng Đen =
+            <code>25 + 1 + 1 = 27</code>. Trắng vây <code>27</code> ô đất, <code>0</code> tù binh, Komi <code>6.5</code>
+            → Tổng Trắng = <code>33.5</code> (Trắng thắng 6.5 điểm).
+          </div>
+        </div>
+
+        <!-- Tab 2: Chinese Rules -->
+        <div class="rules-pane" data-rules-pane="chinese" hidden>
+          <div class="rule-callout">
+            <strong>Bản chất Luật Trung Quốc (Area Scoring — Tính Diện Tích / Số Quân):</strong>
+            Thắng thua dựa trên tổng <em>số giao điểm đất bao vây được</em> cộng với <em>số quân sống của chính mình
+              trên bàn</em>. Trắng đi sau được cộng <strong>Komi 7.5 điểm</strong> (3¾ quân).
+          </div>
+
+          <div class="help-block">
+            <h3>1. Công thức tính điểm</h3>
+            <ul>
+              <li><strong>Điểm Đen</strong> = Số giao điểm đất Đen bao vây + Số quân Đen sống trên bàn.</li>
+              <li><strong>Điểm Trắng</strong> = Số giao điểm đất Trắng bao vây + Số quân Trắng sống trên bàn +
+                <strong>Komi (7.5)</strong>.</li>
+              <li><em>Lưu ý quan trọng:</em> Tù binh bắt trong trận <strong>không</strong> cần đếm riêng, vì việc bắt
+                quân đối phương đã làm giảm số quân sống của họ và mở thêm đất cho bạn. Đặt thêm quân vào đất nhà mình
+                không làm thay đổi tổng điểm (giảm 1 đất, tăng 1 quân sống).</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Ý nghĩa Komi 7.5 điểm (3¾ quân)</h3>
+            <p>Trên bàn 19×19 có tổng <code>361</code> giao điểm (nửa bàn là <code>180.5</code>). Theo cách đếm truyền
+              thống Trung Quốc, Đen phải đạt từ <code>185</code> điểm trở lên mới thắng (tức nhường <code>3.75</code>
+              quân so với nửa bàn = chênh lệch <code>7.5</code> điểm giữa Đen và Trắng). Trong cách tính điểm số trực
+              tiếp, điều này tương đương cộng <strong>7.5 Komi</strong> cho Trắng.</p>
+          </div>
+
+          <div class="help-block">
+            <h3>3. Luật Siêu Cướp (Positional Superko) &amp; Dame</h3>
+            <ul>
+              <li><strong>Siêu Cướp (Superko):</strong> Nghiêm ngặt hơn luật Nhật — cấm mọi nước đi làm lặp lại <em>bất
+                  kỳ hình thế bàn cờ nào từng xuất hiện từ đầu ván</em> (tránh vòng lặp 3 Cướp hay Cướp dài vô tận).
+              </li>
+              <li><strong>Lấp điểm trung lập (Dame):</strong> Vì mỗi quân sống đặt lên bàn đều tính +1 điểm, ở cuối ván
+                hai bên thường tranh thủ đi hết các điểm trung lập (Dame) trước khi Bỏ lượt.</li>
+              <li><strong>Thế sống chung (Seki):</strong> Các quân sống trong thế Seki vẫn được tính bình thường vào
+                tổng quân sống; mắt trống hoàn toàn thuộc bên nào cũng được tính đất.</li>
+            </ul>
+          </div>
+
+          <div class="help-example">
+            <strong>Ví dụ minh họa (Luật Trung Quốc):</strong> Cùng thế cờ ở ví dụ Nhật Bản: Đen có <code>25</code> ô
+            đất và <code>11</code> quân sống → Tổng Đen = <code>36</code>. Trắng có <code>27</code> ô đất,
+            <code>9</code> quân sống và Komi <code>7.5</code> → Tổng Trắng = <code>43.5</code> (Trắng thắng 7.5 điểm).
+          </div>
+        </div>
+
+        <!-- Tab 3: Basics & Comparison -->
+        <div class="rules-pane" data-rules-pane="basics" hidden>
+          <div class="help-block">
+            <h3>1. Các quy tắc cốt lõi</h3>
+            <ul>
+              <li><strong>Đặt quân lên giao điểm:</strong> Hai bên luân phiên đặt quân Đen và Trắng lên các giao điểm
+                đường kẻ (không đặt vào ô vuông). Quân đã đặt không di chuyển, chỉ bị nhấc ra khi bị ăn.</li>
+              <li><strong>Khí (Liberties) &amp; Ăn quân:</strong> Các giao điểm trống kề trực tiếp theo chiều ngang/dọc
+                gọi là <em>Khí</em>. Các quân cùng màu nối liền ngang/dọc tạo thành 1 khối chia sẻ chung khí. Khi khối
+                quân bị bao vây còn <code>0</code> khí, toàn bộ khối bị bắt làm tù binh.</li>
+              <li><strong>Cấm tự sát:</strong> Không được đặt quân vào vị trí khiến chính quân/nhóm của mình còn
+                <code>0</code> khí, <em>trừ khi</em> nước đó ăn được quân đối phương để mở khí.</li>
+              <li><strong>Nguyên tắc 2 mắt sống:</strong> Một khối quân sở hữu ít nhất 2 khoảng trống (mắt thật) tách
+                biệt bên trong sẽ không bao giờ bị đối phương ăn cùng lúc — gọi là quân sống bất tử.</li>
+              <li><strong>Chấp quân (Handicap):</strong> Khi chênh lệch trình độ, Đen đặt trước <code>2–9</code> quân
+                tại các điểm sao (Hoshi), Trắng đi trước và Komi thường giảm về <code>0.5</code>.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Bảng so sánh nhanh Nhật Bản vs Trung Quốc</h3>
+            <div class="rules-table-wrap">
+              <table class="rules-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th>Luật Nhật Bản</th>
+                    <th>Luật Trung Quốc</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cách tính điểm</td>
+                    <td>Đất + Tù binh</td>
+                    <td>Đất + Quân sống</td>
+                  </tr>
+                  <tr>
+                    <td>Komi chuẩn</td>
+                    <td>6.5 điểm</td>
+                    <td>7.5 điểm</td>
+                  </tr>
+                  <tr>
+                    <td>Luật lặp hình thế</td>
+                    <td>Cướp đơn (Simple Ko)</td>
+                    <td>Siêu Cướp (Superko)</td>
+                  </tr>
+                  <tr>
+                    <td>Đi thêm vào đất mình</td>
+                    <td>Lỗ 1 điểm</td>
+                    <td>Không đổi điểm</td>
+                  </tr>
+                  <tr>
+                    <td>Lấp điểm Dame cuối ván</td>
+                    <td>Không cần thiết</td>
+                    <td>Nên lấp để lấy +1 điểm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="help-block">
+            <h3>3. Mẹo chơi trên điện thoại &amp; Đấu Bot</h3>
+            <p>Trên điện thoại (nhất là bàn 19×19), hãy bật <strong>Xác nhận trước khi đặt</strong> để kéo ngón tay ngắm
+              bằng tâm chữ thập rồi mới đặt quân. Bạn có thể chọn mục <strong>Đánh với Bot</strong> trên thanh menu để
+              luyện tập với 3 cấp độ: <strong>1★ Cơ bản</strong>, <strong>2★ Khá</strong> và <strong>3★ Trung
+                cấp</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Tab 4: Standard Checkers / Draughts Rules -->
+        <div class="rules-pane" data-rules-pane="checkers" hidden>
+          <div class="rule-callout">
+            <strong>Cờ Đam (Draughts / Checkers) — Luật chuẩn quốc tế:</strong>
+            Quân chỉ đi và ăn trên các <strong>ô tối</strong> theo đường chéo. Hỗ trợ đầy đủ cả hai chuẩn chính thức:
+            <strong>Quốc tế 10×10 (FMJD)</strong> và <strong>Chuẩn 8×8 (Anh/Mỹ)</strong>.
+          </div>
+
+          <div class="help-block">
+            <h3>1. Cờ Đam Quốc tế 10×10 (Chuẩn FMJD)</h3>
+            <ul>
+              <li><strong>Bàn cờ &amp; Quân:</strong> Bàn <code>10×10</code> (50 ô tối), mỗi bên có <code>20</code> quân
+                xếp ở 4 hàng đầu. <strong>Quân Trắng đi trước</strong>.</li>
+              <li><strong>Quân thường:</strong> Đi chéo tiến <code>1</code> ô vào ô trống. Khi ăn quân, có thể nhảy chéo
+                <strong>cả tiến lẫn lùi</strong> qua quân đối phương vào ô trống ngay phía sau.</li>
+              <li><strong>Luật bắt buộc ăn &amp; Ăn nhiều nhất (Majority Rule):</strong> Nếu có thể ăn quân, <strong>bắt
+                  buộc phải ăn</strong> (quân có thể ăn được viền đỏ cảnh báo). Nếu có nhiều hướng ăn, <strong>bắt buộc
+                  chọn chuỗi ăn được nhiều quân đối phương nhất</strong>.</li>
+              <li><strong>Ăn liên hoàn (Multi-jump):</strong> Sau khi nhảy qua 1 quân mà vẫn ăn tiếp được thì phải nhảy
+                tiếp trong cùng lượt; không được nhảy qua cùng 1 quân hai lần, và toàn bộ quân bị ăn chỉ nhấc ra khi kết
+                thúc chuỗi.</li>
+              <li><strong>Phong Vua (Vua bay — Flying King):</strong> Quân thường chỉ phong Vua khi <strong>dừng
+                  lại</strong> ở hàng cuối cùng phía đối diện (nếu chỉ đi ngang qua trong lúc đang ăn liên hoàn rồi nhảy
+                tiếp ra ngoài thì chưa phong Vua). Vua bay đi chéo tự do nhiều ô cả 4 hướng và có thể ăn quân từ xa, đáp
+                ở bất kỳ ô trống hợp lệ nào phía sau.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Cờ Đam chuẩn 8×8 (Anh/Mỹ)</h3>
+            <ul>
+              <li><strong>Bàn cờ &amp; Quân:</strong> Bàn <code>8×8</code> (32 ô tối), mỗi bên có <code>12</code> quân
+                xếp ở 3 hàng đầu. <strong>Quân Đen đi trước</strong>.</li>
+              <li><strong>Quân thường:</strong> Chỉ đi chéo tiến và ăn chéo tiến <code>1</code> ô. Bắt buộc ăn khi có
+                đường ăn (được chọn bất kỳ nhánh ăn hợp lệ nào).</li>
+              <li><strong>Phong Vua:</strong> Chạm hàng cuối lập tức phong Vua và kết thúc lượt đi. Vua đi và ăn chéo
+                <code>1</code> ô theo cả 4 hướng (tiến và lùi).</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>3. Điều kiện Thắng &amp; Hòa chuẩn</h3>
+            <ul>
+              <li><strong>Thắng cuộc:</strong> Ăn hết toàn bộ quân của đối phương hoặc khóa kín khiến đối phương không
+                còn nước đi hợp lệ nào.</li>
+              <li><strong>Hòa cờ:</strong> Lặp lại cùng một thế cờ <code>3</code> lần, đi <code>25</code> lượt liên tiếp
+                (<code>50</code> nước đơn) chỉ toàn quân Vua mà không ăn quân nào, hoặc hai bên đồng ý <strong>Hòa
+                  cờ</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 5: Standard Xiangqi Rules -->
+        <div class="rules-pane" data-rules-pane="xiangqi" hidden>
+          <div class="rule-callout">
+            <strong>Cờ Tướng (Xiangqi) — Luật chuẩn Liên đoàn Cờ Tướng Thế giới (WXF):</strong>
+            Bàn <code>9×10</code> giao điểm chia đôi bởi sông <em>Sở Hà – Hán Giới</em>. <strong>Quân Đỏ (Tiên) đi
+              trước</strong>, Quân Đen (Hậu) đi sau.
+          </div>
+
+          <div class="help-block">
+            <h3>1. Cách đi của 7 loại quân chuẩn</h3>
+            <ul>
+              <li><strong>Tướng / Soái (<code>帥</code> / <code>將</code>):</strong> Đi ngang hoặc dọc từng <code>1</code>
+                ô, chỉ di chuyển trong <em>Cửu Cung</em> (3×3).</li>
+              <li><strong>Sĩ (<code>仕</code> / <code>士</code>):</strong> Đi chéo từng <code>1</code> ô trong phạm vi
+                <em>Cửu Cung</em>.</li>
+              <li><strong>Tượng / Tịnh (<code>相</code> / <code>象</code>):</strong> Đi chéo đúng <code>2</code> ô (hình
+                chữ Điền), <strong>không được qua sông</strong>. Nếu tâm đường chéo có quân đứng sẽ bị <strong>cản mắt
+                  Tượng</strong>.</li>
+              <li><strong>Xe (<code>俥</code> / <code>車</code>):</strong> Đi ngang hoặc dọc tự do nhiều ô miễn không bị
+                quân chắn đường.</li>
+              <li><strong>Mã (<code>傌</code> / <code>馬</code>):</strong> Đi chữ Nhật (1 ô ngang/dọc + 1 ô chéo ra
+                ngoài). Nếu ô kề ngang/dọc theo hướng xuất phát có quân đứng sẽ bị <strong>cản chân Mã</strong>.</li>
+              <li><strong>Pháo (<code>炮</code> / <code>砲</code>):</strong> Đi thường giống Xe (không nhảy). Khi
+                <strong>ăn quân</strong> phải nhảy qua <strong>đúng 1 quân làm ngòi</strong> (quân mình hoặc đối phương)
+                rồi ăn quân đối phương đầu tiên sau ngòi.</li>
+              <li><strong>Tốt / Binh (<code>兵</code> / <code>卒</code>):</strong> Trước khi qua sông chỉ tiến
+                <code>1</code> ô. Sau khi qua sông được tiến hoặc đi ngang <code>1</code> ô, không bao giờ đi lùi.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Luật Lộ mặt Tướng, Chiếu bí &amp; Khốn bí</h3>
+            <ul>
+              <li><strong>Cấm Lộ mặt Tướng:</strong> Hai Tướng không bao giờ được đứng cùng một cột dọc mà không có quân
+                nào chắn giữa. Mọi nước đi dẫn tới lộ mặt Tướng đều bất hợp lệ.</li>
+              <li><strong>Chiếu bí (Thắng):</strong> Khi Tướng đối phương bị chiếu và không có nước nào giải chiếu.</li>
+              <li><strong>Khốn bí / Hết nước đi (Thua):</strong> Khác với Cờ Vua, trong luật Cờ Tướng chuẩn nếu tới lượt
+                mà không còn bất kỳ nước đi hợp lệ nào (kể cả không bị chiếu) vẫn bị <strong>xử thua</strong>.</li>
+              <li><strong>Hòa cờ chuẩn:</strong> Hai bên chỉ còn quân phòng thủ (Tướng, Sĩ, Tượng — không đủ lực chiếu
+                bí), lặp lại thế cờ <code>3</code> lần, <code>60</code> nước (<code>120</code> nước đơn) liên tiếp không
+                ăn quân, hoặc thỏa thuận <strong>Hòa cờ</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 6: Caro / Gomoku Rules -->
+        <div class="rules-pane" data-rules-pane="caro" hidden>
+          <div class="rule-callout">
+            <strong>Cờ Caro / Gomoku (9×9, 13×13, 19×19, 21×21):</strong>
+            Hai người chơi luân phiên đánh dấu <strong>X (Đỏ — đi trước)</strong> và <strong>O (Xanh — đi sau)</strong>
+            vào các ô trống trên bàn kẻ ô vuông.
+          </div>
+
+          <div class="help-block">
+            <h3>1. Hai chế độ luật phổ biến</h3>
+            <ul>
+              <li><strong>Caro Việt Nam (Chặn 2 đầu):</strong> Bên nào tạo được hàng <code>5</code> quân liên tiếp theo
+                chiều ngang, dọc hoặc chéo mà <strong>không bị quân đối phương chặn kín cả 2 đầu</strong> sẽ thắng ngay.
+                (Nếu cả 2 đầu của hàng 5 đều có quân đối phương đứng chặn sát thì chưa thắng, trận đấu tiếp tục.)</li>
+              <li><strong>Gomoku Quốc tế (5 quân tự do):</strong> Bên nào tạo được từ <code>5</code> quân liên tiếp
+                trở lên theo hàng ngang, dọc hoặc chéo sẽ thắng ngay lập tức.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Bốn kích thước bàn &amp; Điều kiện hòa</h3>
+            <ul>
+              <li><strong>4 kích thước:</strong> <code>9×9</code> (chơi nhanh), <code>13×13</code> (trung bình),
+                <code>19×19</code> (tiêu chuẩn) và <code>21×21</code> (bàn lớn mở rộng).</li>
+              <li><strong>Hòa cờ:</strong> Khi kín toàn bộ bàn cờ mà chưa có bên nào đủ điều kiện thắng, hoặc hai bên
+                bấm <strong>Hòa cờ</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 7: Commander Chess (Cờ Tư Lệnh) Standard Rules -->
+        <div class="rules-pane" data-rules-pane="commander" hidden>
+          <div class="rule-callout">
+            <strong>Cờ Tư Lệnh (chuẩn cotulenh.vn — Đại tá Nguyễn Quý Hải):</strong>
+            Bàn <code>11×12</code> giao điểm (cột <code>A–K</code>, hàng <code>1–12</code>) gồm <strong>Biển</strong> (cột <code>A, B</code>), <strong>Ô hỗn hợp</strong> (cột <code>C</code> và <code>D6, E6, D7, E7</code>), <strong>Đất liền</strong> và <strong>4 ô Cầu</strong> (<code>F6, F7, H6, H7</code>). Mỗi bên có <strong>19 quân</strong> (11 binh chủng), <strong>Quân Đỏ đi trước</strong>.
+          </div>
+
+          <div class="help-block">
+            <h3>1. Cách đi của 11 binh chủng chuẩn (hiển thị bằng logo quân sự)</h3>
+            <ul>
+              <li><strong>Chỉ huy / Tư lệnh (★):</strong> Đi ngang/dọc không giới hạn trên đất liền/hỗn hợp, bắt thường <code>1</code> ô. Cấm hai Chỉ huy đối diện thẳng nhau không có quân chắn (có thể bắt trực tiếp nếu hở mặt).</li>
+              <li><strong>Sở Chỉ Huy:</strong> Căn cứ cố định tại <code>F2, H2</code> (Đỏ) và <code>F11, H11</code> (Xanh), không di chuyển khi thường. Chiếm giữ căn cứ địch 3 lượt liên tiếp sẽ thắng.</li>
+              <li><strong>Bộ binh &amp; Công binh:</strong> Đi và bắt <code>1</code> ô ngang/dọc. Có thể bắn tại chỗ diệt Hải quân địch trên biển.</li>
+              <li><strong>Dân quân:</strong> Đi và bắt <code>1</code> ô theo cả 8 hướng (ngang, dọc, chéo).</li>
+              <li><strong>Xe tăng:</strong> Đi và bắt <code>1–2</code> ô ngang/dọc, tự vượt sông.</li>
+              <li><strong>Pháo binh:</strong> Đi và bắn <code>1–3</code> ô theo 8 hướng; <strong>bắn xuyên vật cản</strong> và bắn qua sông (quân nặng phải qua <strong>cầu F/H</strong> khi di chuyển vượt sông).</li>
+              <li><strong>Phòng không (Cao xạ):</strong> Đi/bắt <code>1</code> ô ngang/dọc; tạo <strong>vùng phòng không bán kính 1</strong> (Euclidean) khống chế Không quân địch.</li>
+              <li><strong>Tên lửa:</strong> Đi/bắn <code>2</code> ô ngang/dọc, <code>1</code> ô chéo; bắn xuyên vật cản, qua cầu khi di chuyển vượt sông và tạo <strong>vùng phòng không bán kính 2</strong>.</li>
+              <li><strong>Không quân (Máy bay):</strong> Bay <code>1–4</code> ô theo 8 hướng, vượt vật cản nhưng <strong>không hạ cánh xuống ô nước thường (A, B)</strong>. Nếu đi vào vùng phòng không địch sẽ bị chặn hoặc hy sinh đổi quân.</li>
+              <li><strong>Hải quân:</strong> Hoạt động trên nước và ô hỗn hợp (cột <code>A–C</code> và <code>D6, E6, D7, E7</code>), đi/bắt <code>4</code> ô với Hải quân địch và bắn tầm xa <code>3</code> ô vào đất liền (đứng tại chỗ). Tạo vùng phòng không bán kính <code>1</code>.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Quân Anh Hùng &amp; Thắng thua</h3>
+            <ul>
+              <li><strong>Phong Quân Anh Hùng (huy hiệu sao vàng):</strong> Bất kỳ quân nào chiếu được Chỉ huy đối phương sẽ được phong <em>Anh Hùng</em>, tăng thêm <code>+1</code> tầm di chuyển/tấn công và mở thêm hướng chéo (với quân bộ/tăng/cao xạ).</li>
+              <li><strong>Thắng cuộc:</strong> Bắt Chỉ huy đối phương, chiếu hết, chiếm giữ Sở Chỉ Huy đối phương 3 lượt liên tiếp, hoặc đối thủ hết nước đi / hết giờ / đầu hàng.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 8: Standard International Chess (FIDE) Rules -->
+        <div class="rules-pane" data-rules-pane="chess" hidden>
+          <div class="rule-callout">
+            <strong>Cờ Vua quốc tế chuẩn FIDE (8×8):</strong>
+            Mỗi bên có <strong>16 quân</strong> (1 Vua, 1 Hậu, 2 Xe, 2 Tượng, 2 Mã, 8 Tốt). <strong>Quân Trắng luôn đi trước</strong>, ô ngoài cùng bên phải gần người chơi là ô sáng màu.
+          </div>
+
+          <div class="help-block">
+            <h3>1. Cách đi của 6 loại quân</h3>
+            <ul>
+              <li><strong>Vua (King):</strong> Đi <code>1</code> ô theo cả 8 hướng (ngang, dọc, chéo), không được đi vào ô bị đối phương kiểm soát.</li>
+              <li><strong>Hậu (Queen):</strong> Đi thẳng ngang, dọc hoặc chéo không giới hạn số ô khi chưa bị cản.</li>
+              <li><strong>Xe (Rook):</strong> Đi thẳng theo hàng ngang hoặc cột dọc không giới hạn số ô.</li>
+              <li><strong>Tượng (Bishop):</strong> Đi theo đường chéo cùng màu ô không giới hạn số ô.</li>
+              <li><strong>Mã (Knight):</strong> Đi hình chữ <code>L</code> (2 ô một chiều + 1 ô vuông góc), là quân duy nhất được <strong>nhảy qua đầu quân khác</strong>.</li>
+              <li><strong>Tốt (Pawn):</strong> Đi thẳng về phía trước <code>1</code> ô (ở nước đầu tiên của mỗi Tốt được quyền tiến <code>2</code> ô nếu trống), ăn chéo về phía trước <code>1</code> ô.</li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>2. Ba nước đi đặc biệt &amp; Kết thúc ván đấu</h3>
+            <ul>
+              <li><strong>Nhập thành (<code>O-O</code> ngắn / <code>O-O-O</code> dài):</strong> Vua dịch sang ngang <code>2</code> ô về phía Xe và Xe nhảy qua đứng sát bên kia Vua — chỉ hợp lệ khi cả Vua lẫn Xe đó chưa từng di chuyển, khoảng giữa trống, Vua không đang bị chiếu và không đi qua/đứng vào ô bị khống chế.</li>
+              <li><strong>Bắt Tốt qua đường (En Passant):</strong> Khi Tốt đối phương vừa tiến 2 ô từ hàng xuất phát vượt ngang sát cạnh Tốt bạn, ngay ở lượt kế tiếp Tốt bạn có quyền ăn chéo vào ô Tốt đối phương vừa bước qua.</li>
+              <li><strong>Phong cấp (Promotion):</strong> Khi Tốt tiến tới hàng cuối cùng, người chơi được chọn phong ngay thành <strong>Hậu, Xe, Tượng hoặc Mã</strong>.</li>
+              <li><strong>Chiếu bí &amp; Hòa cờ (FIDE):</strong> Thắng khi chiếu bí Vua đối phương. Hòa cờ khi hết nước đi nhưng Vua không bị chiếu (<strong>Stalemate / Pat</strong>), lặp lại thế cờ 3 lần, đủ 50 nước không ăn quân và không đi Tốt, không đủ lực chiếu bí, hoặc hai bên thỏa thuận hòa.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" data-close-modal="modalHelp">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Result / Scoring Details -->
+  <div class="modal-backdrop" id="modalResult" role="dialog" aria-modal="true" aria-labelledby="resultTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="resultTitle">Kết quả ván đấu</h2>
+          <p class="modal-subtitle" id="resultSubtitle">19×19 · Luật Nhật Bản</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalResult" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="result-hero" id="resultHero">
+          <span class="result-stone" id="resultStone"></span>
+          <div class="result-winner" id="resultWinner">Đen thắng</div>
+          <div class="result-margin" id="resultMargin">Hơn 4.5 điểm</div>
+        </div>
+        <div class="score-table" id="resultScoreTable">
+          <div class="score-col">
+            <div class="score-col-head">
+              <span class="stone-badge stone-badge--black stone-badge--sm"></span>
+              <span>Đen</span>
+            </div>
+            <dl class="score-lines" id="modalScoreBlack"></dl>
+            <div class="score-total">
+              <span>Tổng</span>
+              <strong id="modalTotalBlack">0</strong>
+            </div>
+          </div>
+          <div class="score-col">
+            <div class="score-col-head">
+              <span class="stone-badge stone-badge--white stone-badge--sm"></span>
+              <span>Trắng</span>
+            </div>
+            <dl class="score-lines" id="modalScoreWhite"></dl>
+            <div class="score-total">
+              <span>Tổng</span>
+              <strong id="modalTotalWhite">6.5</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer modal-footer--result">
+        <button type="button" class="btn-secondary" id="btnStartReplayFromResult">Xem lại trận</button>
+        <button type="button" class="btn-secondary" data-close-modal="modalResult">Đóng</button>
+        <button type="button" class="btn-primary" id="btnResultNewGame">Ván mới</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Resign -->
+  <div class="modal-backdrop" id="modalResign" role="dialog" aria-modal="true" aria-labelledby="resignTitle" hidden>
+    <div class="modal-card modal-card--compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="resignTitle">Xác nhận đầu hàng</h2>
+          <p class="modal-subtitle" id="resignMessage">Quân Đen muốn đầu hàng ván này?</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-close-modal="modalResign">Quay lại</button>
+        <button type="button" class="btn-danger" id="btnConfirmResign">Đầu hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Preferences Sheet Triggered via Topbar? No, accessible cleanly right below dock or via settings -->
+  <!-- Modal: Auth (Login / Register with Firebase) -->
+  <div class="modal-backdrop" id="modalAuth" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="modal-card modal-card--compact">
+      <div class="modal-header">
+        <div>
+          <h2 id="authTitle">Tài khoản Mix-chess</h2>
+          <p class="modal-subtitle" id="authSubtitle">Đăng nhập hoặc đăng ký để chơi Online</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalAuth" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Logged-out Tabs -->
+      <div class="rules-tabs" id="authTabs" role="tablist">
+        <button type="button" class="rules-tab is-active" role="tab" aria-selected="true" data-auth-tab="login">Đăng
+          nhập</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-auth-tab="register">Đăng
+          ký</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="auth-feedback" id="authFeedback" hidden></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" data-auth-pane="login">
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" class="form-input" placeholder="tenban@example.com" autocomplete="email"
+              required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Mật khẩu</label>
+            <div class="join-code-row">
+              <input type="password" id="loginPassword" class="form-input" placeholder="Nhập mật khẩu"
+                autocomplete="current-password" required>
+              <button type="button" class="btn-secondary" id="btnToggleLoginPw" aria-label="Hiện mật khẩu">Hiện</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="btnLoginSubmit">Đăng nhập</button>
+          <p class="auth-switch-note">
+            <button type="button" class="text-link" id="btnForgotPassword">Quên mật khẩu?</button>
+          </p>
+          <p class="auth-switch-note">
+            Chưa có tài khoản? Bạn bắt buộc phải <button type="button" class="text-link"
+              data-switch-auth="register">Đăng ký ngay</button>.
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" data-auth-pane="register" hidden>
+          <div class="reg-notice" id="regNotice" hidden></div>
+          <div class="form-group">
+            <label class="form-label" for="regDisplayName">Tên hiển thị (Kỳ thủ)</label>
+            <input type="text" id="regDisplayName" class="form-input" placeholder="Ví dụ: Kỳ Thủ A" minlength="2"
+              maxlength="24" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="tenban@example.com" autocomplete="email"
+              required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Mật khẩu (tối thiểu 6 ký tự)</label>
+            <input type="password" id="regPassword" class="form-input" placeholder="Nhập mật khẩu" minlength="6"
+              autocomplete="new-password" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPasswordConfirm">Xác nhận mật khẩu</label>
+            <input type="password" id="regPasswordConfirm" class="form-input" placeholder="Nhập lại mật khẩu"
+              minlength="6" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="btn-primary btn-full" id="btnRegisterSubmit">Đăng ký tài khoản</button>
+          <p class="auth-switch-note">
+            Mỗi email chỉ đăng ký 1 lần. Đã có tài khoản? <button type="button" class="text-link"
+              data-switch-auth="login">Đăng nhập</button>.
+          </p>
+        </form>
+
+        <!-- Signed-in Profile View -->
+        <div id="authProfilePane" class="auth-profile" hidden>
+          <div class="profile-card">
+            <span class="profile-avatar" id="profileAvatar">K</span>
+            <div class="profile-meta">
+              <strong id="profileName">Kỳ thủ</strong>
+              <span id="profileEmail">email@example.com</span>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button type="button" class="btn-primary btn-full" id="btnProfileGoOnline">Mở phòng chơi Online</button>
+            <button type="button" class="btn-secondary btn-full" id="btnToggleChangePw" aria-expanded="false">Đổi mật
+              khẩu</button>
+            <button type="button" class="btn-secondary btn-full" id="btnLogout">Đăng xuất</button>
+          </div>
+
+          <!-- Collapsible Change Password Panel (48h cooldown) -->
+          <div id="changePasswordSection" class="pw-change-box" hidden>
+            <div class="pw-cooldown-banner" id="pwCooldownBanner">
+              Mỗi tài khoản chỉ được đổi mật khẩu 1 lần trong 48 giờ.
+            </div>
+            <form id="changePasswordForm" class="auth-form">
+              <div class="form-group">
+                <label class="form-label" for="pwCurrent">Mật khẩu hiện tại</label>
+                <input type="password" id="pwCurrent" class="form-input" placeholder="Nhập mật khẩu hiện tại"
+                  autocomplete="current-password" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pwNew">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+                <input type="password" id="pwNew" class="form-input" placeholder="Nhập mật khẩu mới" minlength="6"
+                  autocomplete="new-password" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pwNewConfirm">Xác nhận mật khẩu mới</label>
+                <input type="password" id="pwNewConfirm" class="form-input" placeholder="Nhập lại mật khẩu mới"
+                  minlength="6" autocomplete="new-password" required>
+              </div>
+              <button type="submit" class="btn-primary btn-full" id="btnChangePwSubmit">Cập nhật mật khẩu</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Console (visible only to the admin account) -->
+  <div class="modal-backdrop" id="modalAdmin" role="dialog" aria-modal="true" aria-labelledby="adminTitle" hidden>
+    <div class="modal-card modal-card--wide admin-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminTitle">Quản trị Mix-chess</h2>
+          <p class="modal-subtitle">Quản lý thành viên, xét duyệt đăng ký và cài đặt đăng ký</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalAdmin" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="rules-tabs" id="adminTabs" role="tablist">
+        <button type="button" class="rules-tab is-active" role="tab" aria-selected="true" data-admin-tab="members">Thành
+          viên</button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-admin-tab="requests">
+          Đơn xét duyệt <span class="tab-badge" id="tabAdminRequestsBadge" hidden>0</span>
+        </button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-admin-tab="blocked">
+          Đã chặn <span class="tab-badge" id="tabAdminBlockedBadge" hidden>0</span>
+        </button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-admin-tab="settings">Cài đặt đăng
+          ký</button>
+      </div>
+
+      <div class="modal-body" id="adminBody">
+        <div class="auth-feedback" id="adminFeedback" hidden></div>
+
+        <!-- Tab 1: all members -->
+        <div class="online-pane" data-admin-pane="members">
+          <input type="search" id="adminSearch" class="form-input" placeholder="Tìm theo tên hoặc email..."
+            autocomplete="off">
+          <div class="lobby-list-head">
+            <strong>Danh sách thành viên</strong>
+            <span class="lobby-live-tag" id="adminMemberCount">0</span>
+          </div>
+          <div class="lobby-rooms lobby-rooms--tall" id="adminMemberList">
+            <div class="lobby-empty">Đang tải danh sách thành viên...</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: pending registration applications -->
+        <div class="online-pane" data-admin-pane="requests" hidden>
+          <div class="lobby-list-head">
+            <strong>Đơn đăng ký chờ duyệt</strong>
+            <span class="lobby-live-tag" id="adminRequestCount">0</span>
+          </div>
+          <div class="lobby-rooms lobby-rooms--tall" id="adminRequestList">
+            <div class="lobby-empty">Không có đơn đăng ký nào đang chờ duyệt.</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: blocked / banned accounts -->
+        <div class="online-pane" data-admin-pane="blocked" hidden>
+          <div class="lobby-list-head">
+            <strong>Danh sách tài khoản đã chặn</strong>
+            <span class="lobby-live-tag" id="adminBlockedCount">0</span>
+          </div>
+          <p class="form-hint" style="margin: -4px 0 6px;">
+            Các email trong danh sách này không thể đăng nhập hoặc đăng ký lại.
+          </p>
+          <div class="lobby-rooms lobby-rooms--tall" id="adminBlockedList">
+            <div class="lobby-empty">Chưa có tài khoản nào bị chặn.</div>
+          </div>
+        </div>
+
+        <!-- Tab 4: registration settings -->
+        <div class="online-pane" data-admin-pane="settings" hidden>
+          <div class="admin-setting">
+            <label class="toggle-item" for="toggleRegOpen">
+              <span class="admin-setting-text">
+                <strong>Cho phép đăng ký tài khoản mới</strong>
+                <small>Tắt để khóa hoàn toàn chức năng đăng ký. Tài khoản đã có vẫn đăng nhập bình thường.</small>
+              </span>
+              <input type="checkbox" id="toggleRegOpen" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+          <div class="admin-setting">
+            <label class="toggle-item" for="toggleReqApproval">
+              <span class="admin-setting-text">
+                <strong>Yêu cầu xét duyệt đăng ký</strong>
+                <small>Khi bật, mọi đơn đăng ký mới phải chờ admin duyệt mới đăng nhập được.</small>
+              </span>
+              <input type="checkbox" id="toggleReqApproval">
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+          <p class="form-hint" id="adminSettingsNote">Các thay đổi có hiệu lực ngay lập tức cho mọi người dùng.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Online Friends, Invites & Finished Rooms -->
+  <div class="modal-backdrop" id="modalOnline" role="dialog" aria-modal="true" aria-labelledby="onlineTitle" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="onlineTitle">Chơi Online cùng Bạn bè</h2>
+          <p class="modal-subtitle">Kết bạn, mời đấu trực tiếp hoặc tạo/vào phòng bằng mã 10 ký tự</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalOnline" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Auth Gate (shown when not signed in) -->
+      <div class="modal-body" id="onlineAuthGate" hidden>
+        <div class="online-gate-box">
+          <strong>Yêu cầu đăng nhập tài khoản</strong>
+          <p>Bạn cần đăng nhập (hoặc đăng ký tài khoản mới nếu chưa có) để kết bạn và mời bạn bè thi đấu Online.</p>
+          <button type="button" class="btn-primary" id="btnOnlineNeedAuth">Đăng nhập / Đăng ký</button>
+        </div>
+      </div>
+
+      <!-- Online Tabs (shown when signed in) -->
+      <div class="rules-tabs" id="onlineTabs" role="tablist" hidden>
+        <button type="button" class="rules-tab is-active" role="tab" aria-selected="true" data-online-tab="friends">
+          Bạn bè <span class="tab-badge" id="tabFriendsBadge" hidden>0</span>
+        </button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-online-tab="invites">
+          Lời mời đấu <span class="tab-badge" id="tabInvitesBadge" hidden>0</span>
+        </button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-online-tab="public">
+          Ván đấu Online <span class="tab-badge" id="tabPublicBadge" hidden>0</span>
+        </button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-online-tab="roomcode">
+          Tạo / Vào phòng
+        </button>
+        <button type="button" class="rules-tab" role="tab" aria-selected="false" data-online-tab="history">
+          Phòng đã kết thúc
+        </button>
+      </div>
+
+      <div class="modal-body" id="onlineLobbyBody" hidden>
+        <div class="auth-feedback" id="onlineFeedback" hidden></div>
+
+        <!-- Tab 1: Friends -->
+        <div class="online-pane" data-online-pane="friends">
+          <form id="addFriendForm" class="join-code-row" novalidate>
+            <input type="text" id="inputFriendEmail" class="form-input" placeholder="Nhập email bạn bè để kết bạn..."
+              autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            <button type="submit" class="btn-primary" id="btnAddFriendSubmit">Kết bạn</button>
+          </form>
+
+          <!-- Incoming Friend Requests -->
+          <div class="social-section" id="incomingFriendReqsWrap" hidden>
+            <div class="lobby-list-head">
+              <strong>Lời mời kết bạn đến</strong>
+            </div>
+            <div class="lobby-rooms" id="incomingFriendReqsList"></div>
+          </div>
+
+          <!-- Accepted Friends -->
+          <div class="social-section">
+            <div class="lobby-list-head">
+              <strong>Danh sách bạn bè</strong>
+              <span class="lobby-live-tag" id="friendsCountTag">0 bạn</span>
+            </div>
+            <div class="lobby-rooms" id="friendsList">
+              <div class="lobby-empty">Bạn chưa có bạn bè nào. Hãy nhập email bạn bè ở trên để kết bạn và mời đấu!</div>
+            </div>
+          </div>
+
+          <!-- Outgoing Friend Requests -->
+          <div class="social-section" id="outgoingFriendReqsWrap" hidden>
+            <div class="lobby-list-head">
+              <strong>Lời mời kết bạn đã gửi</strong>
+            </div>
+            <div class="lobby-rooms" id="outgoingFriendReqsList"></div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Match Invites -->
+        <div class="online-pane" data-online-pane="invites" hidden>
+          <div class="social-section">
+            <div class="lobby-list-head">
+              <strong>Lời mời đấu gửi đến bạn</strong>
+              <span class="lobby-live-tag">Trực tiếp</span>
+            </div>
+            <div class="lobby-rooms" id="incomingInvitesList">
+              <div class="lobby-empty">Chưa có lời mời đấu nào từ bạn bè.</div>
+            </div>
+          </div>
+
+          <div class="social-section">
+            <div class="lobby-list-head">
+              <strong>Lời mời đấu bạn đã gửi</strong>
+            </div>
+            <div class="lobby-rooms" id="outgoingInvitesList">
+              <div class="lobby-empty">Bạn chưa gửi lời mời đấu nào. Chọn "Mời đấu" ở mục Bạn bè để thách đấu!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Public Online Matches Lobby -->
+        <div class="online-pane" data-online-pane="public" hidden>
+          <div class="social-section">
+            <div class="lobby-list-head">
+              <strong>Các ván đấu Online đang chờ</strong>
+              <span class="lobby-live-tag" id="publicRoomsCountTag">0 phòng</span>
+            </div>
+            <p class="form-hint" style="margin: -4px 0 6px;">
+              Bất kỳ ai cũng có thể vào chơi các ván đấu công khai dưới đây. Khi đủ 2 người, cả chủ phòng và người tham gia cùng nhấn <strong>Xác nhận đấu</strong> để bắt đầu.
+            </p>
+            <div class="lobby-rooms lobby-rooms--tall" id="publicRoomsList">
+              <div class="lobby-empty">Chưa có ván đấu công khai nào đang chờ. Bạn có thể tạo phòng công khai ở mục "Tạo / Vào phòng".</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: 10-Character Room Code / Public Match (Create / Join) -->
+        <div class="online-pane" data-online-pane="roomcode" hidden>
+          <div class="social-section">
+            <div class="lobby-list-head">
+              <strong>Vào phòng bằng mã (10 ký tự)</strong>
+              <span class="lobby-live-tag">A–Z, 0–9</span>
+            </div>
+            <form id="joinRoomCodeForm" class="join-code-row" novalidate>
+              <input type="text" id="inputJoinRoomCode" class="form-input room-code-input"
+                placeholder="VD: AB12CD34EF" maxlength="10" autocomplete="off" autocapitalize="characters"
+                spellcheck="false" required>
+              <button type="submit" class="btn-primary" id="btnJoinRoomCode">Vào phòng</button>
+            </form>
+            <p class="form-hint" id="joinRoomCodeHint">0/10 ký tự · Nhập đúng mã phòng chủ phòng đã thiết lập để vào ngay.</p>
+          </div>
+
+          <div class="social-section">
+            <div class="lobby-list-head">
+              <strong>Tạo phòng đấu</strong>
+            </div>
+            <form id="createRoomCodeForm" class="room-code-create-form" novalidate>
+              <div class="segmented-grid segmented-grid--2">
+                <label class="seg-option">
+                  <input type="radio" name="createRoomVisibility" value="code" checked>
+                  <span class="seg-box seg-box--left"><strong>Phòng riêng (Mã phòng)</strong><small>Cần nhập mã 10 ký tự để vào</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="createRoomVisibility" value="public">
+                  <span class="seg-box seg-box--left"><strong>Ván đấu công khai</strong><small>Hiện trên mục Ván đấu Online, không dùng mã</small></span>
+                </label>
+              </div>
+
+              <div id="codeInputGroup">
+                <div class="join-code-row">
+                  <input type="text" id="inputCreateRoomCode" class="form-input room-code-input"
+                    placeholder="Nhập 10 ký tự A–Z, 0–9" maxlength="10" autocomplete="off" autocapitalize="characters"
+                    spellcheck="false" required>
+                  <button type="button" class="btn-secondary" id="btnRandomRoomCode">Ngẫu nhiên</button>
+                </div>
+                <p class="form-hint" id="createRoomCodeHint">0/10 ký tự · Chỉ chữ in hoa A–Z và số 0–9, không dấu cách hay ký tự đặc biệt.</p>
+              </div>
+              <p class="form-hint" id="publicRoomNotice" hidden>Chế độ công khai không sử dụng mã phòng — ván đấu sẽ hiển thị trực tiếp ở mục <strong>Ván đấu Online</strong> để mọi người vào chơi.</p>
+
+              <div class="room-code-grid">
+                <div class="form-group">
+                  <label class="form-label" for="createRoomGameType">Loại cờ</label>
+                  <select id="createRoomGameType" class="form-select">
+                    <option value="commander">Cờ Tư Lệnh (11×12)</option>
+                    <option value="chess">Cờ Vua (8×8)</option>
+                    <option value="xiangqi">Cờ Tướng (9×10)</option>
+                    <option value="caro">Cờ Caro (9·13·19·21)</option>
+                    <option value="checkers">Cờ Đam (10·8)</option>
+                    <option value="go">Cờ Vây (9·13·19)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="createRoomHostColor">Bên chủ phòng</label>
+                  <select id="createRoomHostColor" class="form-select">
+                    <option value="1">Quân 1 (Đi trước)</option>
+                    <option value="2">Quân 2 (Đi sau)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="createRoomTimer">Thời gian mỗi bên</label>
+                  <select id="createRoomTimer" class="form-select">
+                    <option value="0">Không giới hạn</option>
+                    <option value="20" id="codeOptTimer20">20 phút</option>
+                    <option value="60">1 tiếng</option>
+                    <option value="120">2 tiếng</option>
+                    <option value="180">3 tiếng</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="createRoomAllowUndo">Đi lại</label>
+                  <select id="createRoomAllowUndo" class="form-select">
+                    <option value="false">Không cho đi lại</option>
+                    <option value="true">Cho phép đi lại</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dynamic Game-Specific Rules -->
+              <p class="form-hint" id="codeFixedRuleHint">Luật áp dụng: Cờ Tư Lệnh chuẩn cotulenh.vn (11×12, quân Đỏ đi trước).</p>
+
+              <!-- Go Rules -->
+              <div id="codeGoOpts" class="room-code-grid" hidden>
+                <div class="form-group">
+                  <label class="form-label" for="codeGoSize">Kích thước bàn</label>
+                  <select id="codeGoSize" class="form-select">
+                    <option value="19" selected>19×19 (Tiêu chuẩn)</option>
+                    <option value="13">13×13 (Trung bình)</option>
+                    <option value="9">9×9 (Chơi nhanh)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="codeGoRuleset">Luật tính điểm</label>
+                  <select id="codeGoRuleset" class="form-select">
+                    <option value="japanese" selected>Nhật Bản (Komi 6.5)</option>
+                    <option value="chinese">Trung Quốc (Komi 7.5)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="codeGoKomi">Komi</label>
+                  <input type="number" id="codeGoKomi" class="form-input" step="0.5" min="0" max="15.5" value="6.5">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="codeGoHandicap">Chấp quân</label>
+                  <select id="codeGoHandicap" class="form-select">
+                    <option value="0" selected>Không chấp</option>
+                    <option value="2">Chấp 2 quân</option>
+                    <option value="3">Chấp 3 quân</option>
+                    <option value="4">Chấp 4 quân</option>
+                    <option value="5">Chấp 5 quân</option>
+                    <option value="6">Chấp 6 quân</option>
+                    <option value="7">Chấp 7 quân</option>
+                    <option value="8">Chấp 8 quân</option>
+                    <option value="9">Chấp 9 quân</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Checkers Rules -->
+              <div id="codeCheckersOpts" class="room-code-grid" hidden>
+                <div class="form-group">
+                  <label class="form-label" for="codeCheckersVariant">Luật Cờ Đam</label>
+                  <select id="codeCheckersVariant" class="form-select">
+                    <option value="international" selected>Quốc tế 10×10 (FMJD)</option>
+                    <option value="english">Chuẩn Anh/Mỹ 8×8</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="codeCheckersMandatory">Chế độ ăn quân</label>
+                  <select id="codeCheckersMandatory" class="form-select">
+                    <option value="true" selected>Bắt buộc ăn</option>
+                    <option value="false">Chế độ tự do</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Caro Rules -->
+              <div id="codeCaroOpts" class="room-code-grid" hidden>
+                <div class="form-group">
+                  <label class="form-label" for="codeCaroSize">Kích thước bàn</label>
+                  <select id="codeCaroSize" class="form-select">
+                    <option value="9">9×9 (Nhanh)</option>
+                    <option value="13">13×13 (Vừa)</option>
+                    <option value="19" selected>19×19 (Chuẩn)</option>
+                    <option value="21">21×21 (Lớn)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="codeCaroVariant">Luật Cờ Caro</label>
+                  <select id="codeCaroVariant" class="form-select">
+                    <option value="vietnamese" selected>Việt Nam (chặn 2 đầu không thắng)</option>
+                    <option value="gomoku">Gomoku (5 quân liền thắng)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full" id="btnCreateRoomCode">Tạo phòng đấu</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Tab 4: Finished Online Rooms (Local Storage + Deletable) -->
+        <div class="online-pane" data-online-pane="history" hidden>
+          <div class="lobby-list-head">
+            <strong>Phòng đã kết thúc (lưu tạm cục bộ)</strong>
+            <button type="button" class="online-mini-btn online-mini-btn--danger" id="btnClearAllHistory" hidden>Xóa tất
+              cả</button>
+          </div>
+          <p class="form-hint" style="margin: -4px 0 4px;">
+            Các phòng Online sau khi kết thúc được lưu tạm trong trình duyệt để bạn xem lại diễn biến hoặc xóa bất cứ
+            lúc nào.
+          </p>
+          <div class="lobby-rooms lobby-rooms--tall" id="finishedRoomsList">
+            <div class="lobby-empty">Chưa có phòng đấu Online nào đã kết thúc.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Match Invite Setup (Appears when clicking "Mời đấu" on a friend) -->
+  <div class="modal-backdrop" id="modalInviteSetup" role="dialog" aria-modal="true" aria-labelledby="inviteSetupTitle"
+    hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="inviteSetupTitle">Mời đấu Online</h2>
+          <p class="modal-subtitle" id="inviteTargetSubtitle">Chọn loại cờ và thông số trận đấu</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modalInviteSetup" aria-label="Đóng">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="inviteSetupForm" class="modal-form">
+        <div class="modal-body">
+          <!-- Game Type -->
+          <div class="form-group">
+            <label class="form-label">Loại cờ</label>
+            <div class="segmented-grid segmented-grid--6">
+              <label class="seg-option">
+                <input type="radio" name="invGameType" value="go" checked>
+                <span class="seg-box">
+                  <strong>Cờ Vây</strong>
+                  <small>19·13·9</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="invGameType" value="checkers">
+                <span class="seg-box">
+                  <strong>Cờ Đam</strong>
+                  <small>10·8</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="invGameType" value="xiangqi">
+                <span class="seg-box">
+                  <strong>Cờ Tướng</strong>
+                  <small>9×10</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="invGameType" value="chess">
+                <span class="seg-box">
+                  <strong>Cờ Vua</strong>
+                  <small>Chuẩn 8×8</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="invGameType" value="caro">
+                <span class="seg-box">
+                  <strong>Cờ Caro</strong>
+                  <small>9·13·19·21</small>
+                </span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="invGameType" value="commander">
+                <span class="seg-box">
+                  <strong>Tư Lệnh</strong>
+                  <small>11×12</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Go Settings -->
+          <div id="invGoOpts" class="game-type-group">
+            <div class="form-group">
+              <label class="form-label">Kích thước bàn cờ</label>
+              <div class="segmented-grid segmented-grid--3">
+                <label class="seg-option">
+                  <input type="radio" name="invBoardSize" value="19" checked>
+                  <span class="seg-box"><strong>19×19</strong><small>Tiêu chuẩn</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invBoardSize" value="13">
+                  <span class="seg-box"><strong>13×13</strong><small>Trung bình</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invBoardSize" value="9">
+                  <span class="seg-box"><strong>9×9</strong><small>Chơi nhanh</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Luật tính điểm</label>
+              <div class="segmented-grid segmented-grid--2">
+                <label class="seg-option">
+                  <input type="radio" name="invRuleset" value="japanese" checked>
+                  <span class="seg-box seg-box--left"><strong>Luật Nhật Bản</strong><small>Đất + tù binh · Komi
+                      6.5</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invRuleset" value="chinese">
+                  <span class="seg-box seg-box--left"><strong>Luật Trung Quốc</strong><small>Đất + quân sống · Komi
+                      7.5</small></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="invKomi">Komi</label>
+                <div class="stepper">
+                  <button type="button" class="stepper-btn" id="btnInvKomiMinus" aria-label="Giảm Komi">−</button>
+                  <input type="number" id="invKomi" name="invKomi" step="0.5" min="0" max="15.5" value="6.5">
+                  <button type="button" class="stepper-btn" id="btnInvKomiPlus" aria-label="Tăng Komi">+</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="invHandicap">Chấp quân</label>
+                <select id="invHandicap" name="invHandicap" class="form-select">
+                  <option value="0" selected>Không chấp</option>
+                  <option value="2">Chấp 2 quân</option>
+                  <option value="3">Chấp 3 quân</option>
+                  <option value="4">Chấp 4 quân</option>
+                  <option value="5">Chấp 5 quân</option>
+                  <option value="6">Chấp 6 quân</option>
+                  <option value="7">Chấp 7 quân</option>
+                  <option value="8">Chấp 8 quân</option>
+                  <option value="9">Chấp 9 quân</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkers Settings -->
+          <div id="invCheckersOpts" class="game-type-group" hidden>
+            <div class="form-group">
+              <label class="form-label">Luật Cờ Đam chuẩn</label>
+              <div class="segmented-grid segmented-grid--2">
+                <label class="seg-option">
+                  <input type="radio" name="invCheckersVariant" value="international" checked>
+                  <span class="seg-box seg-box--left"><strong>Quốc tế 10×10 (FMJD)</strong><small>Trắng đi trước · Vua
+                      bay</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invCheckersVariant" value="english">
+                  <span class="seg-box seg-box--left"><strong>Chuẩn 8×8 (Anh/Mỹ)</strong><small>Đen đi trước · Vua đi 1
+                      ô</small></span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chế độ ăn quân</label>
+              <div class="segmented-grid segmented-grid--2">
+                <label class="seg-option">
+                  <input type="radio" name="invCheckersMandatory" value="true" checked>
+                  <span class="seg-box seg-box--left"><strong>Bắt buộc ăn</strong><small>Luật chuẩn quốc tế</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invCheckersMandatory" value="false">
+                  <span class="seg-box seg-box--left"><strong>Chế độ tự do</strong><small>Không nhất thiết ăn quân</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Caro Settings -->
+          <div id="invCaroOpts" class="game-type-group" hidden>
+            <div class="form-group">
+              <label class="form-label">Kích thước bàn Cờ Caro</label>
+              <div class="segmented-grid segmented-grid--4">
+                <label class="seg-option">
+                  <input type="radio" name="invCaroSize" value="9">
+                  <span class="seg-box"><strong>9×9</strong><small>Nhanh</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invCaroSize" value="13">
+                  <span class="seg-box"><strong>13×13</strong><small>Vừa</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invCaroSize" value="19" checked>
+                  <span class="seg-box"><strong>19×19</strong><small>Chuẩn</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invCaroSize" value="21">
+                  <span class="seg-box"><strong>21×21</strong><small>Lớn</small></span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Luật Cờ Caro</label>
+              <div class="segmented-grid segmented-grid--2">
+                <label class="seg-option">
+                  <input type="radio" name="invCaroVariant" value="vietnamese" checked>
+                  <span class="seg-box seg-box--left"><strong>Caro Việt Nam</strong><small>Chặn 2 đầu</small></span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="invCaroVariant" value="gomoku">
+                  <span class="seg-box seg-box--left"><strong>Gomoku Quốc tế</strong><small>5 quân tự do</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color & Timer -->
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="invHostColor">Bạn cầm quân</label>
+              <select id="invHostColor" name="invHostColor" class="form-select">
+                <option value="1" selected>Quân Đen</option>
+                <option value="2">Quân Trắng</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="invTimer">Giới hạn thời gian</label>
+              <select id="invTimer" name="invTimer" class="form-select">
+                <option value="0" selected>Không giới hạn</option>
+                <option value="20" id="invOptTimer20">20 phút</option>
+                <option value="60">1 tiếng</option>
+                <option value="120">2 tiếng</option>
+                <option value="180">3 tiếng</option>
+                <option value="240">4 tiếng</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Undo Option -->
+          <div class="form-group">
+            <label class="form-label">Cơ chế đi lại</label>
+            <div class="segmented-grid segmented-grid--2">
+              <label class="seg-option">
+                <input type="radio" name="invAllowUndo" value="false" checked>
+                <span class="seg-box seg-box--left"><strong>Không cho đi lại</strong><small>Thi đấu Online
+                    chuẩn</small></span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="invAllowUndo" value="true">
+                <span class="seg-box seg-box--left"><strong>Cho phép đi lại</strong><small>Chơi giao hữu thoải
+                    mái</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-close-modal="modalInviteSetup">Hủy</button>
+          <button type="submit" class="btn-primary" id="btnSendInviteSubmit">Gửi lời mời đấu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Secret Easter Egg: About Mix-chess & Developer (Trần Huy Vũ) -->
+  <div class="about-overlay" id="aboutEasterEgg" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+    <div class="about-card">
+      <button type="button" class="about-close" id="btnAboutClose" aria-label="Đóng">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="about-scroll" id="aboutScroll">
+        <header class="about-hero">
+          <div class="about-hero-pattern" aria-hidden="true"></div>
+          <span class="about-kicker">Về dự án</span>
+          <h2 class="about-title" id="aboutTitle">Mix-chess</h2>
+          <p class="about-lead">Sáu môn cờ trí tuệ kinh điển Đông – Tây trong một trang web: chơi hai người cùng màn hình, đấu với bot, hoặc thách đấu bạn bè qua mạng.</p>
+          <div class="about-stats">
+            <div><strong>6</strong><span>môn cờ</span></div>
+            <div><strong>5</strong><span>ngôn ngữ</span></div>
+            <div><strong>3</strong><span>cấp độ bot</span></div>
+            <div><strong>25.000+</strong><span>dòng mã</span></div>
+          </div>
+        </header>
+
+        <nav class="about-toc" aria-label="Mục lục">
+          <a href="#about-sec-intro">Giới thiệu</a>
+          <a href="#about-sec-history">Lịch sử các loại cờ</a>
+          <a href="#about-sec-tech">Công nghệ</a>
+          <a href="#about-sec-dev">Nhà phát triển</a>
+        </nav>
+
+        <section class="about-section" id="about-sec-intro">
+          <h3>Mix-chess là gì?</h3>
+          <p>Mix-chess là nền tảng chơi cờ trên trình duyệt, không cần cài đặt, hoạt động tốt trên cả máy tính và điện thoại. Mục tiêu của dự án là gom những môn cờ quen thuộc với người Việt vào một chỗ, với luật chơi chuẩn, giao diện gọn gàng và đầy đủ công cụ cho người chơi nghiêm túc.</p>
+          <ul class="about-feature-list">
+            <li><strong>Ba chế độ chơi:</strong> hai người trên cùng một màn hình, đấu với bot từ 1 đến 3 sao, và đấu online với bạn bè đã kết bạn.</li>
+            <li><strong>Công cụ ván đấu:</strong> đồng hồ từ 20 phút đến 4 tiếng, tạm dừng thời gian, đi lại, xem lại trận đấu theo tốc độ 1, 3 hoặc 5 giây mỗi nước.</li>
+            <li><strong>Thao tác chính xác:</strong> phóng to đến 260%, kéo di chuyển bàn cờ, tự động xoay bàn về phía người chơi.</li>
+            <li><strong>Tài khoản &amp; quản trị:</strong> đăng ký, đăng nhập, danh sách bạn bè, lời mời đấu, cùng bảng điều khiển dành cho quản trị viên.</li>
+            <li><strong>Năm ngôn ngữ:</strong> Tiếng Việt, Tiếng Anh, Tiếng Trung, Tiếng Hàn và Tiếng Nhật.</li>
+          </ul>
+        </section>
+
+        <section class="about-section" id="about-sec-history">
+          <h3>Lịch sử các loại cờ</h3>
+
+          <article class="about-game">
+            <div class="about-game-icon about-game-icon--go" aria-hidden="true"><span></span><span></span></div>
+            <div class="about-game-body">
+              <div class="about-game-head">
+                <h4>Cờ Vây</h4>
+                <span class="about-tag">Trung Quốc · hơn 2.500 năm</span>
+              </div>
+              <p>Cờ Vây (圍棋 – Weiqi, Nhật gọi là Igo, Hàn gọi là Baduk) ra đời ở Trung Quốc cổ đại và được xem là môn cờ bàn cổ nhất còn được chơi đến ngày nay. Sử sách thời Xuân Thu – Chiến Quốc như Tả truyện đã nhắc đến nó. Cờ Vây là “kỳ” trong bộ tứ nghệ cầm – kỳ – thi – họa mà nhà nho xưa phải thông thạo.</p>
+              <p>Từ Trung Quốc, môn cờ lan sang bán đảo Triều Tiên rồi Nhật Bản. Ở Nhật, thời Mạc phủ Tokugawa đã lập ra các gia tộc cờ chuyên nghiệp như Honinbo, đặt nền móng cho hệ thống đẳng cấp và luật tính điểm lãnh thổ (luật Nhật). Luật Trung Quốc thì tính theo diện tích, gồm cả quân trên bàn. Năm 2016, chương trình AlphaGo thắng kỳ thủ Lục đẳng Lee Sedol với tỉ số 4–1, một cột mốc của trí tuệ nhân tạo.</p>
+            </div>
+          </article>
+
+          <article class="about-game">
+            <div class="about-game-icon about-game-icon--xq" aria-hidden="true">帥</div>
+            <div class="about-game-body">
+              <div class="about-game-head">
+                <h4>Cờ Tướng</h4>
+                <span class="about-tag">Trung Quốc · định hình thời Tống</span>
+              </div>
+              <p>Cờ Tướng (象棋 – Xiangqi) thuộc cùng “gia đình” với cờ Chaturanga của Ấn Độ và cờ vua phương Tây. Hình thức hiện đại với Pháo, sông và cung Tướng được cho là đã ổn định vào khoảng thời nhà Tống.</p>
+              <p>Dòng sông giữa bàn thường được ghi “Sở hà – Hán giới”, gợi nhắc cuộc tranh hùng giữa Hạng Vũ và Lưu Bang cuối thế kỷ III TCN. Ở Việt Nam, Cờ Tướng gắn liền với đời sống dân gian, từ những bàn cờ vỉa hè đến hội làng ngày Tết với cờ người.</p>
+            </div>
+          </article>
+
+          <article class="about-game">
+            <div class="about-game-icon about-game-icon--chess" aria-hidden="true">♔</div>
+            <div class="about-game-body">
+              <div class="about-game-head">
+                <h4>Cờ Vua</h4>
+                <span class="about-tag">Ấn Độ · Ba Tư · Châu Âu (FIDE)</span>
+              </div>
+              <p>Cờ Vua bắt nguồn từ trò Chaturanga ở Ấn Độ vào khoảng thế kỷ VI, truyền sang Ba Tư thành Shatranj rồi vào châu Âu thời Trung cổ. Cuối thế kỷ XV tại Tây Ban Nha và Ý, quân Hậu và Tượng được mở rộng tầm đi, khai sinh lối chơi Cờ Vua hiện đại giàu tốc độ.</p>
+              <p>Liên đoàn Cờ Vua Quốc tế (FIDE, thành lập năm 1924 tại Paris) thống nhất bộ luật thi đấu toàn cầu với các quy tắc đặc trưng như nhập thành, bắt Tốt qua đường và phong cấp.</p>
+            </div>
+          </article>
+
+          <article class="about-game">
+            <div class="about-game-icon about-game-icon--ck" aria-hidden="true"><span></span></div>
+            <div class="about-game-body">
+              <div class="about-game-head">
+                <h4>Cờ Đam</h4>
+                <span class="about-tag">Châu Âu · từ thời Trung cổ</span>
+              </div>
+              <p>Tổ tiên xa của Cờ Đam là trò Alquerque, nơi quân ăn bằng cách nhảy qua quân đối phương. Khoảng thế kỷ XII, người Pháp đưa lối chơi này lên bàn cờ ô vuông; về sau luật bắt buộc ăn quân được bổ sung và trở thành đặc trưng của môn cờ.</p>
+              <p>Biến thể Quốc tế 10×10 phát triển mạnh ở Pháp và Hà Lan, hiện do Liên đoàn Cờ Đam Thế giới (FMJD, thành lập năm 1947) quản lý. Biến thể Anh 8×8 phổ biến ở Anh và Mỹ; năm 2007, nhóm của Jonathan Schaeffer chứng minh rằng nếu hai bên đều chơi hoàn hảo thì ván cờ sẽ hòa.</p>
+            </div>
+          </article>
+
+          <article class="about-game">
+            <div class="about-game-icon about-game-icon--caro" aria-hidden="true">✕○</div>
+            <div class="about-game-body">
+              <div class="about-game-head">
+                <h4>Cờ Caro</h4>
+                <span class="about-tag">Nhật Bản · Gomoku</span>
+              </div>
+              <p>Cờ Caro bắt nguồn từ Gomoku (五目並べ – “xếp năm quân”) của Nhật Bản, vốn được chơi bằng quân và bàn của Cờ Vây. Cuối thế kỷ XIX, luật Renju ra đời để hạn chế lợi thế của bên đi trước.</p>
+              <p>Ở Việt Nam, Cờ Caro là kỷ niệm tuổi học trò của nhiều thế hệ, được chơi trên giấy ô li với quân X và O. Luật “chặn hai đầu” – năm quân bị chặn cả hai phía không được tính thắng – là nét riêng của lối chơi Việt.</p>
+            </div>
+          </article>
+
+          <article class="about-game">
+            <div class="about-game-icon about-game-icon--cmd" aria-hidden="true">★</div>
+            <div class="about-game-body">
+              <div class="about-game-head">
+                <h4>Cờ Tư Lệnh</h4>
+                <span class="about-tag">Việt Nam · cờ hiện đại</span>
+              </div>
+              <p>Cờ Tư Lệnh là môn cờ chiến thuật do tác giả người Việt Nguyễn Quý Hải sáng tạo, mô phỏng một trận đánh hiện đại với sự phối hợp của nhiều binh chủng: bộ binh, xe tăng, pháo binh, phòng không, tên lửa, không quân và hải quân.</p>
+              <p>Bàn cờ có biển, sông và bến vượt, mỗi loại quân bị hoặc được địa hình chi phối. Quân lập công có thể trở thành “Quân Anh Hùng”. Đây là một trong số ít môn cờ bàn do người Việt sáng tạo và được nhiều câu lạc bộ trong nước đón nhận.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="about-section" id="about-sec-tech">
+          <h3>Công nghệ</h3>
+          <div class="about-tech-grid">
+            <div><strong>Giao diện</strong><span>HTML5, CSS3 và JavaScript thuần, không dùng framework</span></div>
+            <div><strong>Đồ họa</strong><span>Canvas 2D sắc nét trên màn hình mật độ cao</span></div>
+            <div><strong>Âm thanh</strong><span>Tổng hợp trực tiếp bằng Web Audio API</span></div>
+            <div><strong>Máy chủ</strong><span>Firebase Authentication và Cloud Firestore thời gian thực</span></div>
+          </div>
+        </section>
+
+        <section class="about-section about-dev" id="about-sec-dev">
+          <h3>Nhà phát triển</h3>
+          <div class="about-dev-card">
+            <div class="about-dev-avatar" aria-hidden="true">TV</div>
+            <div class="about-dev-info">
+              <h4>Trần Huy Vũ</h4>
+              <span class="about-dev-role">Nhà sáng lập &amp; phát triển Mix-chess</span>
+              <p>Trần Huy Vũ là người lên ý tưởng, thiết kế và phát triển toàn bộ Mix-chess – từ luật chơi của từng môn cờ, giao diện, bot đối thủ cho đến hệ thống tài khoản và chơi online. Dự án xuất phát từ mong muốn có một nơi chơi cờ sạch sẽ, không quảng cáo, nơi bạn bè có thể cùng nhau đấu trí với những môn cờ truyền thống của phương Đông.</p>
+              <blockquote>“Mỗi ván cờ là một cuộc trò chuyện không lời giữa hai người chơi.”</blockquote>
+            </div>
+          </div>
+        </section>
+
+        <footer class="about-footer">
+          <span>© 2026 Mix-chess · Phát triển bởi Trần Huy Vũ</span>
+          <button type="button" class="btn-primary" id="btnAboutBack">Quay lại chơi cờ</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secret Easter Egg: Dino Runner (@THV) -->
+  <div class="dino-overlay" id="dinoEasterEgg" role="dialog" aria-modal="true" aria-label="Dino Runner" hidden>
+    <div class="dino-stage-card">
+      <div class="dino-header">
+        <div class="dino-brand">
+          <span class="dino-badge" aria-hidden="true">@THV</span>
+          <div>
+            <h2 class="dino-title">Dino Runner</h2>
+            <p class="dino-sub" id="dinoStatusPill">Nhấn Space / Chạm để bắt đầu</p>
+          </div>
+        </div>
+        <div class="dino-hud">
+          <div class="dino-stat">
+            <span class="dino-stat-label">KỶ LỤC</span>
+            <span class="dino-stat-val dino-stat-val--hi" id="dinoHiScore">HI 00000</span>
+          </div>
+          <div class="dino-stat">
+            <span class="dino-stat-label">ĐIỂM</span>
+            <span class="dino-stat-val" id="dinoScore">00000</span>
+          </div>
+          <div class="dino-stat dino-stat--speed">
+            <span class="dino-stat-label">TỐC ĐỘ</span>
+            <span class="dino-stat-val" id="dinoSpeed">1.0x</span>
+          </div>
+        </div>
+        <div class="dino-actions">
+          <button type="button" class="dino-icon-btn" id="btnDinoMute" title="Tắt âm thanh" aria-pressed="false" aria-label="Âm thanh">
+            <svg class="dino-ico-sound" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+          <button type="button" class="dino-icon-btn" id="btnDinoRestart" title="Chơi lại (R)" aria-label="Chơi lại">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10" />
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+            </svg>
+          </button>
+          <button type="button" class="dino-close-btn" id="btnDinoClose">Quay lại Mix-chess</button>
+        </div>
+      </div>
+
+      <div class="dino-canvas-wrap">
+        <canvas id="dinoCanvas" width="860" height="340"></canvas>
+      </div>
+
+      <div class="dino-footer">
+        <div class="dino-hints">
+          <span><kbd>Space</kbd> / <kbd>↑</kbd> Nhảy</span>
+          <span><kbd>↓</kbd> Cúi / Rơi nhanh</span>
+          <span><kbd>R</kbd> Chơi lại</span>
+          <span><kbd>Esc</kbd> Thoát</span>
+        </div>
+        <div class="dino-touch-controls">
+          <button type="button" class="dino-touch-btn dino-touch-btn--duck" id="btnDinoDuck">↓ Cúi xuống</button>
+          <button type="button" class="dino-touch-btn dino-touch-btn--jump" id="btnDinoJump">↑ Nhảy lên</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK (works cleanly over both file:// and http/https) -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics-compat.js"></script>
+  <script defer src="js/firebase-online.js"></script>
+
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/bot.js"></script>
+  <script defer src="js/checkers-engine.js"></script>
+  <script defer src="js/checkers-bot.js"></script>
+  <script defer src="js/xiangqi-engine.js"></script>
+  <script defer src="js/xiangqi-bot.js"></script>
+  <script defer src="js/caro-engine.js"></script>
+  <script defer src="js/caro-bot.js"></script>
+  <script defer src="js/commander-engine.js"></script>
+  <script defer src="js/commander-bot.js"></script>
+  <script defer src="js/chess-engine.js"></script>
+  <script defer src="js/chess-bot.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/board.js"></script>
+  <script defer src="js/checkers-board.js"></script>
+  <script defer src="js/xiangqi-board.js"></script>
+  <script defer src="js/caro-board.js"></script>
+  <script defer src="js/commander-board.js"></script>
+  <script defer src="js/chess-board.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/dino-easter-egg.js"></script>
+  <script defer src="js/about-easter-egg.js"></script>
+  <script defer src="js/shogi-engine.js"></script>
+  <script defer src="js/shogi-easter-egg.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+
+</html>
